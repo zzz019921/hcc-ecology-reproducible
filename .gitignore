@@ -1,0 +1,13 @@
+# keep large raw data out of git; track download scripts and small derived tables instead
+data/**/*.tar
+data/**/*.part
+data/**/*.mtx
+data/**/*.mtx.gz
+data/**/*.png
+data/**/*.jpg
+*.part
+.Rhistory
+.Rdata
+__pycache__/
+*.pyc
+.DS_Store

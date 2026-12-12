@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this analysis package, please cite both the manuscript and this archive."
+title: "Compartmentalized lipid-rich immune exclusion and LCN2/SPP1/CAF-linked stromal barriers in HCC: reproducible analysis package"
+type: software
+authors:
+  - name: "Author 1"
+  - name: "Author 2"
+version: 0.1.0
+date-released: 2026-12-12
+repository-code: "https://github.com/your-org/hcc-ecology-reproducible"
+identifiers:
+  - type: doi
+    value: "10.5281/ZENODO-PLACEHOLDER"
+    description: "Zenodo archive DOI (replace after first release)."
+keywords:
+  - hepatocellular carcinoma
+  - tumor microenvironment
+  - spatial transcriptomics
+  - WGCNA
+  - reproducibility
+license: MIT

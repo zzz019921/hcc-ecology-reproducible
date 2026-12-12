@@ -1,0 +1,7 @@
+resource,accession,version_platform,reference_build,access_date,url,citation,access_type
+TCGA-LIHC,GDC harmonized; Pan-Cancer PFI,366 tumors; PFI endpoint,GRCh38/hg38,TO_FILL_FROM_LOG,https://portal.gdc.cancer.gov,TCGA Network 2017; Liu et al Cell 2018,open
+CLCA,PRJCA002666,239 RNA-seq of 494; 120x WGS,GRCh37/hg19,TO_FILL_FROM_LOG,https://ngdc.cncb.ac.cn/bioproject/browse/PRJCA002666,Chen et al Nature 2024,controlled
+E-MTAB-15756/ERP182302,BioStudies/ENA,Visium CytAssist FFPE; Space Ranger 2.1.1; 4 sections,GRCh38,TO_FILL_FROM_LOG,https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-15756,Ikehara et al in preparation,open
+GSE125449,GEO,scRNA; 19 HCC/ICC tumors,as provided,TO_FILL_FROM_LOG,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE125449,Ma et al Cancer Cell 2019,open
+GSE281759,GEO GPL24676,17 Visium; 4 patients; NovaSeq 6000,as provided,TO_FILL_FROM_LOG,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE281759,Seshachalam et al JHEP Rep 2026,open
+Mouse MASLD-HCC,ACCESSION_REQUIRED,21715 cells,as provided,TO_FILL_FROM_LOG,TO_FILL,to be supplied,unknown
