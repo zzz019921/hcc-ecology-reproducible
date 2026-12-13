@@ -1,0 +1,6 @@
+retained regions: 16
+region-mean Spearman min: 0.994118
+Moran Spearman min: 0.988235
+mean abs diff (region means) max: 0.008913
+moran abs diff max: 0.009680
+patient pseudobulk max abs change: 0.010228

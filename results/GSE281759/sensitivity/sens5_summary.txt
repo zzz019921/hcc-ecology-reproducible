@@ -1,0 +1,8 @@
+weighting max abs difference (overall): 0.008240
+patient-level weighting max abs difference: 0.021123
+knn_k4 vs knn_k6: Moran abs diff max=0.020443, sign agreement=1.0000
+knn_k6 vs knn_k6: Moran abs diff max=0.000000, sign agreement=1.0000
+knn_k8 vs knn_k6: Moran abs diff max=0.048400, sign agreement=1.0000
+knn_k12 vs knn_k6: Moran abs diff max=0.075678, sign agreement=0.9902
+distance_band vs knn_k6: Moran abs diff max=0.028125, sign agreement=1.0000
+primary k=6 significant (p<0.05) pairs: 99/102

@@ -1,0 +1,8 @@
+pseudobulk weighting max abs difference (spot_weighted vs region_equal): 0.021123
+patients: 4; non-recurrent patients: 1
+LIPID_EXCLUSION: effect=0.075108, permutation_p=0.75
+FABP5_TAM: effect=0.052252, permutation_p=1.0
+LCN2_BARRIER: effect=0.134282, permutation_p=0.5
+SLC7A11_MYELOID: effect=0.003917, permutation_p=1.0
+GPX4_REDOX: effect=-0.020636, permutation_p=0.75
+CD8_T: effect=-0.011721, permutation_p=0.75

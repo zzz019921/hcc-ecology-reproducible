@@ -11,3 +11,7 @@ data/**/*.jpg
 __pycache__/
 *.pyc
 .DS_Store
+
+# full raw Visium matrices for GSE281759 (~347 MB, 85 files); reproduce locally via
+# scripts/sensitivity/00_sensitivity_download.py
+data/GSE281759/

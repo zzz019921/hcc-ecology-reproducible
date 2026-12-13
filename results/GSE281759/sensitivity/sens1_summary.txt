@@ -1,0 +1,8 @@
+n_region_program_pairs: 102
+spot_spearman_median: 0.980094295451905
+spot_spearman_min: 0.81405338611349
+moran_within_median: 0.17082511724005883
+moran_global_median: 0.1715627304791908
+moran_abs_diff_median: 0.01661911457677473
+moran_abs_diff_max: 0.22584473281541653
+sign_agreement: 1.0
