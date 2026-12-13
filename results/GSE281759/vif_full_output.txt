@@ -1,0 +1,38 @@
+pooled spots: 27224
+
+Pearson correlation matrix:
+                 LIPID_EXCLUSION  FABP5_TAM  LCN2_BARRIER  SLC7A11_MYELOID  GPX4_REDOX  CD8_T
+LIPID_EXCLUSION            1.000      0.007         0.060            0.248       0.264 -0.038
+FABP5_TAM                  0.007      1.000         0.671            0.416       0.381  0.375
+LCN2_BARRIER               0.060      0.671         1.000            0.307       0.218  0.236
+SLC7A11_MYELOID            0.248      0.416         0.307            1.000       0.431  0.221
+GPX4_REDOX                 0.264      0.381         0.218            0.431       1.000  0.222
+CD8_T                     -0.038      0.375         0.236            0.221       0.222  1.000
+
+Spearman correlation matrix:
+                 LIPID_EXCLUSION  FABP5_TAM  LCN2_BARRIER  SLC7A11_MYELOID  GPX4_REDOX  CD8_T
+LIPID_EXCLUSION            1.000      0.013         0.107            0.198       0.236 -0.013
+FABP5_TAM                  0.013      1.000         0.635            0.346       0.355  0.395
+LCN2_BARRIER               0.107      0.635         1.000            0.244       0.189  0.246
+SLC7A11_MYELOID            0.198      0.346         0.244            1.000       0.362  0.239
+GPX4_REDOX                 0.236      0.355         0.189            0.362       1.000  0.244
+CD8_T                     -0.013      0.395         0.246            0.239       0.244  1.000
+
+VIF (pooled, all 6 programs):
+  LIPID_EXCLUSION    VIF=1.146
+  FABP5_TAM          VIF=2.306
+  LCN2_BARRIER       VIF=1.845
+  SLC7A11_MYELOID    VIF=1.415
+  GPX4_REDOX         VIF=1.392
+  CD8_T              VIF=1.185
+
+VIF (5 biology programs, exclude CD8):
+  LIPID_EXCLUSION    VIF=1.138
+  FABP5_TAM          VIF=2.183
+  LCN2_BARRIER       VIF=1.844
+  SLC7A11_MYELOID    VIF=1.408
+  GPX4_REDOX         VIF=1.381
+
+Per-region VIF max across programs: 1.578
+Per-region VIF mean across all: 1.181
+saved C:\Users\26476\Doubao\chats\2026-12-12\new-chat-6\results\GSE281759\vif_results.csv

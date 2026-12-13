@@ -1,0 +1,16 @@
+type values sample: ['ACC', 'BLCA', 'BRCA', 'CESC', 'CHOL', 'COAD', 'DLBC', 'ESCA', 'GBM', 'HNSC']
+LIHC rows: 377
+PFI counts:
+ PFI
+0.0    192
+1.0    185
+LIHC PFI events: 185  censored: 192  total: 377
+distinct patients: 377
+PFI.time days min/max: 0.0 3675.0
+vital among PFI=1:
+ vital_status
+Alive    98
+Dead     87
+OS events: 132 cens: 245 NA: 0
+DSS events: 80 cens: 288 NA: 9
+DFI events: 147 cens: 176 NA: 54

@@ -6,7 +6,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import Normalize
 
-ROOT=r"C:\Users\26476\Doubao\chats\2026-12-12\new-chat-6"
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT=os.path.join(ROOT,"results","GSE281759"); FIG=os.path.join(OUT,"figures")
 os.makedirs(FIG,exist_ok=True)
 PROG=["LIPID_EXCLUSION","FABP5_TAM","LCN2_BARRIER","SLC7A11_MYELOID","GPX4_REDOX","CD8_T"]

@@ -1,0 +1,11 @@
+CDR LIHC patients: 377
+star_counts primary patients: 371
+intersection: 371
+intersection PFI events: 180  censored: 191
+CDR patients WITHOUT RNA-seq ( 6 ):
+   TCGA-DD-A1E9
+   TCGA-DD-A3A0
+   TCGA-DD-AACM
+   TCGA-DD-AADE
+   TCGA-DD-AAE8
+   TCGA-G3-A25W

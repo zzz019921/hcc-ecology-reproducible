@@ -4,7 +4,7 @@ import os, glob
 import numpy as np, pandas as pd
 from scipy.stats import spearmanr
 
-ROOT=r"C:\Users\26476\Doubao\chats\2026-12-12\new-chat-6"
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT=os.path.join(ROOT,"results","GSE281759")
 PROG=["LIPID_EXCLUSION","FABP5_TAM","LCN2_BARRIER","SLC7A11_MYELOID","GPX4_REDOX","CD8_T"]
 GENES=["FABP5","LCN2","SLC7A11","SPP1"]

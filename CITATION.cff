@@ -5,8 +5,8 @@ type: software
 authors:
   - name: "Author 1"
   - name: "Author 2"
-version: 0.1.0
-date-released: 2026-12-12
+version: 0.2.0
+date-released: 2026-12-13
 repository-code: "https://github.com/your-org/hcc-ecology-reproducible"
 identifiers:
   - type: doi

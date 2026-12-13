@@ -7,7 +7,7 @@ from libpysal.weights import KNN
 from esda.moran import Moran, Moran_Local
 warnings.filterwarnings("ignore")
 
-ROOT=r"C:\Users\26476\Doubao\chats\2026-12-12\new-chat-6"
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA=os.path.join(ROOT,"data","GSE281759"); OUT=os.path.join(ROOT,"results","GSE281759")
 os.makedirs(OUT,exist_ok=True)
 
