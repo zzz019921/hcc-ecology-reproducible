@@ -63,5 +63,11 @@ and must be obtained through the GSA process.
 
 ## Citation
 
-See `CITATION.cff`. A permanent DOI is minted by archiving this repository (with a GitHub release) on Zenodo;
-the DOI is inserted into the manuscript Data availability section before submission.
+See `CITATION.cff`. The version 0.2.0 release is archived on Zenodo with a permanent DOI:
+
+> Zhang, Z. (2026). Compartmentalized lipid-rich immune exclusion and LCN2/SPP1/CAF-linked stromal barriers
+> in HCC: reproducible analysis package (v0.2.0). Zenodo. https://doi.org/10.5281/zenodo.25144957
+
+- Version DOI (this release): https://doi.org/10.5281/zenodo.25144957
+- Concept DOI (all versions, always resolves to latest): https://doi.org/10.5281/zenodo.25144956
+- Record page: https://zenodo.org/records/25144957
