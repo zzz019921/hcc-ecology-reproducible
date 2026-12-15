@@ -8,6 +8,7 @@ data/**/*.jpg
 *.part
 .Rhistory
 .Rdata
+Rplots.pdf
 __pycache__/
 *.pyc
 .DS_Store

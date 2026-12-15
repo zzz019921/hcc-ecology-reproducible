@@ -1,0 +1,3 @@
+id.exposure	id.outcome	outcome	exposure	method	Q	Q_df	Q_pval
+EQ-GPX4	FG-HCC	HCC	GPX4	MR Egger	0.35788351643792	8	0.999962961606155
+EQ-GPX4	FG-HCC	HCC	GPX4	Inverse variance weighted	0.749834417492755	9	0.999829648508644
