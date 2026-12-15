@@ -1,0 +1,5 @@
+gene	panEssential	n_liver_lines	meanGeneEffect	medianGeneEffect	min	max	n_dependent	frac_dependent
+FABP5	0	0	NA	NA	NA	NA	0	NA
+LCN2	0	25	-0.079	-0.0862	-0.3453	0.108	0	0.0
+SLC7A11	0	25	0.0999	0.0988	-0.1359	0.5808	0	0.0
+GPX4	0	25	-0.6356	-0.7231	-1.261	0.1318	15	0.6
