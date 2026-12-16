@@ -16,3 +16,11 @@ __pycache__/
 # full raw Visium matrices for GSE281759 (~347 MB, 85 files); reproduce locally via
 # scripts/sensitivity/00_sensitivity_download.py
 data/GSE281759/
+
+# Stage A raw/intermediate data (~1.1 GB); reproduce locally via the causal/scripts
+# downloaders (16/19, 25, 27) and preprocessing (19, 30, 31). Only small derived
+# result tables under causal/results and repo-root results are tracked.
+causal/data/gse14520/
+causal/data/gse149614/
+causal/data/gse238264/
+causal/data/icgc/
