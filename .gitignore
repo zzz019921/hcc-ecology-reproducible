@@ -24,3 +24,11 @@ causal/data/gse14520/
 causal/data/gse149614/
 causal/data/gse238264/
 causal/data/icgc/
+
+# Statistical-power round raw/intermediate data (series matrices, platform
+# annotations, ~200 MB); reproduce locally via causal/scripts 37-58.
+# Only small derived tables/figures under causal/results are tracked.
+causal/data/gse76427/
+causal/data/gse10141/
+causal/data/meta_probe/
+causal/data/platform/
