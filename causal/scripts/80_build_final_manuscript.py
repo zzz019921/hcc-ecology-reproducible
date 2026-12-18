@@ -135,9 +135,12 @@ sub = doc.add_paragraph(); r = sub.add_run("Running title: Compartmentalized imm
 r.font.size = Pt(10); r.italic = True
 
 for line in [
-    "Authors: [Author 1]^1, [Author 2]^1, [Author 3]^2, [Corresponding Author]^1,*",
-    "Affiliations: ^1 [Department, Institution, City, Country]; ^2 [Department, Institution, City, Country]",
-    "*Correspondence: [Name, postal address, telephone, email]",
+    "Authors: Songsen Gao^1, Zhezhe Zhang^1,*",
+    "Affiliation: ^1 Department of Orthopedics and Spine Surgery, The First Affiliated Hospital of "
+    "Anhui Medical University, Hefei, Anhui 230022, China",
+    "*Correspondence: Zhezhe Zhang, Department of Orthopedics and Spine Surgery, The First Affiliated "
+    "Hospital of Anhui Medical University, Hefei, Anhui 230022, China. E-mail: 18705603681@163.com. "
+    "ORCID: 0009-0008-0663-0771",
     "Keywords: hepatocellular carcinoma; immune exclusion; tumor microenvironment; lipid metabolism; "
     "ecological programs; myeloid reprogramming; cancer-associated fibroblasts; spatial transcriptomics",
 ]:
@@ -655,8 +658,10 @@ body("Public bulk and spatial data came from TCGA-LIHC (GDC), CLCA (GSA PRJCA002
      "HRA000169/HRA001185), E-MTAB-15756 (BioStudies/ENA), GSE125449 and GSE281759 (GEO), and the mouse "
      "atlas GSE232182. Accessions, versions, reference builds and access dates are in Table S1. All code, "
      "derived tables and figure scripts are maintained in the public GitHub repository "
-     "(https://github.com/zzz019921/hcc-ecology-reproducible) and are archived on Zenodo. The controlled "
-     "CLCA data cannot be redistributed and must be obtained through the GSA process.")
+     "(https://github.com/zzz019921/hcc-ecology-reproducible) and are archived on Zenodo "
+     "(https://zenodo.org/record/25366492; version DOI 10.5281/zenodo.25366492; concept DOI "
+     "10.5281/zenodo.25144956). The archive is stored as numbered parts that merge_parts.py reconstructs. "
+     "The controlled CLCA data cannot be redistributed and must be obtained through the GSA process.")
 
 h1("Ethics statement")
 body("This study used de-identified public datasets and involved no new human participants or animal "
@@ -664,10 +669,9 @@ body("This study used de-identified public datasets and involved no new human pa
      "review board approval, and animal work must follow institutional animal care guidelines.")
 
 h1("Author contributions")
-body("[Author 1] conceived the study, performed the analyses and drafted the manuscript. [Author 2] contributed "
-     "to transcriptomic and spatial analyses. [Author 3] contributed to clinical and pathology interpretation. "
-     "[Corresponding Author] supervised the study and revised the manuscript. All authors approved the final "
-     "version.")
+body("Songsen Gao conceived the study, performed the bioinformatic and statistical analyses and drafted the "
+     "manuscript. Zhezhe Zhang supervised the study, contributed to clinical interpretation and revised the "
+     "manuscript. Both authors read and approved the final version.")
 
 h1("Funding")
 body("[Funding information to be completed.]")

@@ -1,18 +1,25 @@
 cff-version: 1.2.0
 message: "If you use this analysis package, please cite both the manuscript and this archive."
-title: "Compartmentalized lipid-rich immune exclusion and LCN2/SPP1/CAF-linked stromal barriers in HCC: reproducible analysis package"
+title: "A primary lipid-mediated immune-exclusion axis and a heterogeneous LCN2/SPP1/CAF stromal state in HCC: reproducible analysis package"
 type: software
 authors:
+  - family-names: "Gao"
+    given-names: "Songsen"
+    affiliation: "Department of Orthopedics and Spine Surgery, The First Affiliated Hospital of Anhui Medical University"
   - family-names: "Zhang"
     given-names: "Zhezhe"
-    affiliation: "The First Affiliated Hospital of Anhui Medical University"
-version: 0.2.0
-date-released: 2026-12-13
+    affiliation: "Department of Orthopedics and Spine Surgery, The First Affiliated Hospital of Anhui Medical University"
+    orcid: "https://orcid.org/0009-0008-0663-0771"
+version: 0.8.0
+date-released: 2026-12-18
 repository-code: "https://github.com/zzz019921/hcc-ecology-reproducible"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25144957"
-    description: "Zenodo archive DOI for version 0.2.0."
+    value: "10.5281/zenodo.25366492"
+    description: "Zenodo version DOI for release 0.8.0."
+  - type: doi
+    value: "10.5281/zenodo.25144956"
+    description: "Concept DOI that always points to the latest version."
 keywords:
   - hepatocellular carcinoma
   - tumor microenvironment
@@ -21,5 +28,7 @@ keywords:
   - reproducibility
   - lipid metabolism
   - immune exclusion
+  - cancer-associated fibroblasts
+  - single-cell
   - ferroptosis
 license: MIT

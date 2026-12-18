@@ -105,5 +105,9 @@ data must be obtained through GSA. A full static audit is provided in `docs/CODE
 
 See `CITATION.cff`. The archived releases carry permanent Zenodo DOIs:
 
-- Version DOI: https://doi.org/10.5281/zenodo.25144957
-- Concept DOI (latest version): https://doi.org/10.5281/zenodo.25144956
+- Latest version (v0.8.0) DOI: https://doi.org/10.5281/zenodo.25366492
+- Concept DOI (always resolves to the latest version): https://doi.org/10.5281/zenodo.25144956
+- Prior version DOI: https://doi.org/10.5281/zenodo.25144957
+
+The v0.8.0 archive is stored as numbered parts. Download all `.partNN` files together
+with `merge_parts.py` and run `python merge_parts.py` to reconstruct the full package.
