@@ -1,0 +1,531 @@
+[0] <centered> A primary lipid-exclusion axis and a heterogeneous LCN2/SPP1/CAF stromal state define compartmentalized ecological landscapes in hepatocellular carcinoma
+[1] <Heading 1> Title page
+[2] <Normal> Running title: Compartmentalized immune barriers in HCC
+[3] <Normal> Authors: [Author 1]^1, [Author 2]^1, [Author 3]^2, [Corresponding Author]^1,\*
+[4] <Normal> Affiliations:
+[5] <Normal> • [Department, Institution, City, Country]
+[6] <Normal> • [Department, Institution, City, Country]
+[7] <Normal> \*Correspondence: [Name], [Postal address], [Telephone], [Email]
+[8] <Normal> Word count: Approximately 7,700 words, excluding title page, references, tables, and figure legends.
+[9] <Normal> Keywords: hepatocellular carcinoma; immune exclusion; tumor microenvironment; lipid metabolism; ecological programs; myeloid reprogramming; cancer-associated fibroblasts; stromal barrier; spatial transcriptomics; single-cell RNA sequencing
+[10] <Heading 1> Abstract
+[11] <Normal> Background: Hepatocellular carcinoma (HCC) exhibits marked metabolic and immune heterogeneity. Immune exclusion is often modeled as one continuous axis and single genes are used as proxies for multicomponent biological programs. Whether lipid-rich immune exclusion and LCN2/SPP1/CAF-linked stromal remodeling are instead distinct ecological states with different clinical endpoints, and whether program-level signals can be attributed to their eponymous genes, remains untested.
+[12] <Normal> Methods: We integrated TCGA-LIHC (n=366 analysis-freeze tumors), an independent Chinese cohort (CLCA, n=239), paired primary-recurrent Visium tissue, human HCC scRNA (3,821 cells), a mouse MASLD-HCC atlas, and multi-region Visium data from four patients (17 regions; 27,224 spots). Five prespecified programs were analyzed separately; a composite score was evaluated only as a negative control. Benjamini-Hochberg correction was applied across the five programs within each endpoint, and both nominal P values and adjusted q values are reported.
+[13] <Normal> Results: TCGA-LIHC resolved into three immune-metabolic classes. In the independent CLCA cohort, LCN2_BARRIER remained associated with recurrence after correction (OR 1.72, 95% CI 1.23-2.47; q=0.01), while spatially APOC1 was negatively associated with CD8-exhaustion programs (rho=-0.456) and this structure reproduced across 17 Visium regions from four patients; human single-cell data localized the programs to their cellular compartments, and CRISPR screens identified GPX4 as a strong cell-autonomous dependency in 15 of 25 HCC lines (60%). A multi-cohort robustness synthesis across GSE14520, GSE76427 and GSE10141 then graded these findings: the lipid-exclusion program pooled with concordant direction and low heterogeneity (OS HR 1.234, P=0.041; RFS HR 1.272, P=0.011), whereas the LCN2 barrier pooled near the null with high heterogeneity (I-squared about 72%), marking it as cohort- and possibly etiology-specific rather than a universal recurrence axis. Adjusted and incremental-prediction estimates were attenuated and non-significant, so the states describe biological associations rather than a validated patient-stratification or prediction tool.
+[14] <Normal> Conclusions: HCC immune exclusion is organized into compartmentalized ecological states built around a primary, externally robust lipid-exclusion axis and a secondary, heterogeneous LCN2/SPP1/CAF stromal state. The evidence supports ecological associations that require protein-level and functional validation, not one universal immune-evasion marker or a ready-to-use clinical predictor.
+[15] <Heading 1> Introduction
+[16] <Normal> Hepatocellular carcinoma remains a major cause of cancer-related mortality, particularly in patients with chronic hepatitis B or C, alcohol-related liver disease, or metabolic dysfunction-associated steatotic liver disease [1,2]. Its molecular landscape is heterogeneous, with recurrent alterations in TERT, TP53, CTNNB1, and AXIN1, together with broad variation in transcriptional programs related to proliferation, metabolism, immune activation, and extracellular matrix organization [3-5]. This heterogeneity complicates biomarker development and helps explain the limited fraction of patients who benefit durably from immune checkpoint inhibitors [6].
+[17] <Normal> The tumor immune microenvironment of HCC is not adequately described by a simple "hot versus cold" dichotomy. Single-cell and spatial studies have identified exhausted T-cell states, tumor-associated macrophage programs, onco-fetal endothelial and macrophage niches, fibroblast heterogeneity, and tertiary lymphoid structures [7-12]. At the same time, intratumoral steatosis has been linked to impaired antitumor immunity and T-cell exhaustion [13]. These observations suggest an intersection between lipid metabolism and immune escape, but they do not establish that every lipid-associated state belongs to the same biological axis.
+[18] <Normal> Several competing mechanisms may produce immune exclusion in HCC. First, malignant or progenitor-like cells may accumulate lipids and lose effective antigen-presenting interactions with cytotoxic T cells. Second, lipid-loaded macrophages may acquire immunosuppressive features while remaining in immune-activated regions. Third, inflammatory or matrix-producing programs may create a stromal boundary around tumor nests, limiting T-cell access. Fourth, sparse myeloid oxidative-stress states may contribute to treatment tolerance without forming a dominant spatial niche. Finally, broad ferroptosis-defense programs may provide a permissive redox background rather than an independent causal pathway.
+[19] <Normal> We therefore asked whether HCC immune barriers are better represented as distinct ecological states rather than one additive risk continuum. Our analysis combined bulk transcriptomic discovery, independent clinical validation, spatially resolved transcriptomics, and human single-cell localization. We focused on six biologically selected genes-APOC1, SCD, FABP5, LCN2, SLC7A11, and GPX4-but treated them as anchors for larger programs rather than as interchangeable hub genes. We tested three hypotheses: that a lipid-rich CD8-low state is associated with PFI; that a LCN2/SPP1/CAF-linked state is associated with recurrence; and that a single composite score obscures, rather than summarizes, these distinct ecosystems.
+[20] <Heading 1> Methods
+[21] <Heading 2> Study design and analytical freeze
+[22] <Normal> The study was organized into five layers: (i) candidate discovery in TCGA-LIHC; (ii) independent association testing in CLCA; (iii) spatial characterization in paired primary-recurrent Visium tissue; (iv) human and mouse single-cell localization; and (v) a prespecified negative-control analysis of a composite score. Five programs were defined before external outcome testing. Once the component genes and directions were fixed, the same definitions were applied to TCGA, CLCA, spatial spots, and single-cell data. The study used public, de-identified human data; no new human participants were recruited for the analyses reported here.
+[23] <Heading 2> Bulk transcriptomic cohorts
+[24] <Normal> TCGA-LIHC tumor samples were used for discovery and clinical association analysis. Gene-expression data and clinical annotations were obtained through the Genomic Data Commons (GDC), with identifiers mapped to HGNC symbols and the harmonized GRCh38 (hg38) reference. The current GDC/UCSC Xena repository (accessed 2026-12-13) contains 371 primary tumor samples (plus 50 adjacent normal and 3 recurrent samples); the prespecified analysis freeze used here, after the documented quality-control and survival-availability filtering, comprised 366 tumors, and all downstream classification and regression results refer to that frozen set. The time-to-event endpoint was the progression-free interval (PFI) harmonized by the TCGA Pan-Cancer Atlas (Liu et al., Cell 2018), not an unqualified table-derived PFI field. In the source TCGA-CDR table the 377 LIHC patients comprised 185 PFI events and 192 censored observations (among the 185 events, 98 patients were alive and 87 had died); among the 371 patients with current STAR-Counts RNA-seq, 180 had an event and 191 were censored. PFI runs from initial diagnosis to the first new-tumor event (progression, locoregional recurrence, distant metastasis, a new primary tumor, or death with tumor); patients alive without an event at last contact and patients who died without tumor are right-censored. The six CDR patients without current RNA-seq and the exact GDC/Pan-Cancer fields are exported in the analysis log.
+[25] <Normal> The independent external cohort was the Chinese Liver Cancer Atlas (CLCA), the multi-region Chinese HCC resource reported by Chen et al. (Nature, 2024; GSA BioProject PRJCA002666). Of the 494 tumors subjected to deep whole-genome sequencing, the 239 tumors with RNA sequencing were used here. Raw sequence and patient-level clinical data are deposited in GSA-Human under the Chinese human genetic resources framework as the controlled studies HRA000169 and HRA001185; access requires a principal-investigator request, a signed Data Access Agreement, and approval by the Data Access Committee HDAC000104 (berryoncology_DAC), after which data are obtained through the GSA file transfer service; the processed portal is hosted at lifeome.net. Recurrence and microvascular invasion (MVI) annotations were taken from the source clinical table and were not re-derived by us. The accession, release version, and controlled-access workflow are documented in the data provenance table (Table S1) and the repository guide.
+[26] <Normal> Gene identifiers were mapped to HGNC symbols. Low-expression genes were removed before differential analysis. For count-based data, DESeq2 was used; for normalized expression matrices, limma was used. Differential expression required Benjamini-Hochberg adjusted P<0.05 and |log2 fold change|>1.
+[27] <Heading 2> Differential expression, WGCNA, PPI, and network ranking
+[28] <Normal> High-variance genes were used to construct a signed weighted gene co-expression network (WGCNA) using biweight midcorrelation, which is robust to outlier samples. The soft-thresholding power was selected objectively as the smallest power at which the scale-free topology fit index reached 0.90, and the selected power and fit curve are exported in the analysis log; the network type was signed hybrid with a maximum block size of 20,000 genes. The adjacency matrix was converted to a topological overlap matrix (TOM), and modules were identified by hierarchical clustering of the dissimilarity (1 minus TOM) using dynamic tree cut with a minimum module size of 30 genes, deepSplit = 2, and a module-merging threshold (mergeCutHeight) of 0.25. Module eigengenes were calculated and correlated with the lipid, CD8-exhaustion, FABP5_TAM, SPP1_TAM, CAF/ECM, composite, and clinical traits using biweight midcorrelation; modules with strong and stable trait correlations were retained for candidate integration. The chosen power, module sizes, and all WGCNA settings are reported in the code and analysis log.
+[29] <Normal> The intersection of differential genes and biologically relevant co-expression modules generated the candidate set for protein-protein interaction analysis. STRING human networks were constructed with combined score >=400, and isolated nodes were removed. Degree, betweenness, closeness, eigenvector centrality, PageRank, MCC, and MNC were calculated. CytoHubba consensus ranking across multiple algorithms was used to prioritize candidate topology, not to define the final biological model.
+[30] <Normal> Functional annotation of the candidate set was performed using GO biological process, KEGG, and Reactome gene sets. GO enrichment used org.Hs.eg.db and clusterProfiler. KEGG and Reactome enrichments used MSigDB C2:CP:KEGG and C2:CP:REACTOME gene sets through clusterProfiler enricher, avoiding dependence on a live KEGG REST connection. Benjamini-Hochberg FDR<0.05 defined significance.
+[31] <Heading 2> Transcriptomic immune classification
+[32] <Normal> An immune/stromal panel of 2,288 genes was assembled to cover MCPcounter markers, cytotoxic and exhausted CD8 states, antigen presentation, tertiary lymphoid structures, myeloid states, CAF/ECM programs, angiogenesis/onco-fetal programs, and lipid metabolism. Rank-based program scores were calculated within each cohort and standardized within cohort. K-means clustering of 21 immune and metabolic features was performed in TCGA. The optimal number of classes was selected using silhouette width and minimum class size. CLCA was clustered independently and mapped to TCGA classes using standardized class centroids to avoid forcing a common batch-dependent partitioning.
+[33] <Heading 2> Predefined ecological programs
+[34] <Normal> Five programs were analyzed separately:
+[35] <Normal> • LIPID_EXCLUSION: APOC1, SCD, CD36, PLIN2, DGAT2, CYP2E1, and AKR1B10 minus CD8A, CD8B, PRF1, GZMA, GZMB, and CCL5.
+[36] <Normal> • FABP5_TAM: FABP5, SPP1, TREM2, APOE, C1QA/B/C, FOLR2, CD163, and MRC1.
+[37] <Normal> • LCN2_BARRIER: LCN2, SPP1, POSTN, FAP, COL1A1, COL3A1, TGFB1, LOX, and MMP2.
+[38] <Normal> • SLC7A11_MYELOID: SLC7A11, MPO, ELANE, S100A8/9/12, FCGR3B, CSF3R, and CXCR2.
+[39] <Normal> • GPX4_REDOX: GPX4, GCLC, GCLM, GSS, NQO1, TXNRD1, and HMOX1.
+[40] <Normal> These labels are descriptive program names inherited from the discovery analysis, not lineage declarations. FABP5_TAM, LCN2_BARRIER, and SLC7A11_MYELOID denote multi-gene states that were enriched in the corresponding compartments; they do not imply that the eponymous gene is expressed exclusively, or even predominantly, in TAM, barrier fibroblasts, or myeloid cells. Gene-level expression and program-level enrichment are reported separately throughout this study.
+[41] <Normal> Program scores were calculated using within-sample gene ranks, averaged over available genes, and standardized within cohort. A composite EcoScore was generated from TCGA PFI coefficients and then applied unchanged to CLCA. This score was treated as a negative-control test of whether the programs could be collapsed into one continuous axis.
+[42] <Normal> Before multivariable modeling, pairwise correlations among the five program scores were computed and the variance inflation factor (VIF) was calculated to diagnose multicollinearity. Two programs (FABP5_TAM and LCN2_BARRIER) deliberately share SPP1, which can induce mechanical correlation; a prespecified sensitivity analysis therefore recomputed the scores after removing the shared genes and re-estimated the VIF. On the 27,224 pooled GSE281759 spots the observed VIF was below 2.5 for every program (maximum 2.306 for FABP5_TAM; per-region maximum 1.578), and the highest pairwise Pearson correlation was 0.671 between FABP5_TAM and LCN2_BARRIER. Programs with a VIF above 5 were not interpreted as independent effects, and any VIF above 10 triggered either program merging or ridge-penalized estimation; the observed values did not approach these thresholds. The correlation matrix and the primary and sensitivity VIF values are provided in the supplementary tables, and no weight was re-estimated using external outcomes.
+[43] <Heading 2> Survival and external outcome models
+[44] <Normal> Univariable and multivariable Cox proportional hazards models were used for TCGA PFI, with continuous program scores and clinical variables z-scaled so that hazard ratios refer to one standard deviation; ties were handled by the Efron method. The five-program PFI and OS models included age, sex, stage, grade, and all five programs. The proportional hazards assumption was tested with scaled Schoenfeld residuals and a global test. In CLCA, recurrence and MVI were modeled by complete-case logistic regression with age, sex, and tumor purity; ordinary maximum likelihood was used because the outcomes were not sparse (81 recurrence events and 130 MVI-positive cases). Firth penalization was prespecified only for detected separation but was not required for the primary estimates. The numbers excluded for missing outcomes or covariates are reported. Kaplan-Meier curves and log-rank tests were used for TME classes; the composite EcoScore was evaluated only as a negative control.
+[45] <Normal> Definition and handling of MVI. MVI was defined histologically as one or more nests of tumor cells within an endothelial-lined vascular lumen on microscopy of the resected specimen, distinct from gross vascular invasion of major vessels and from artifactually displaced tumor cells. The source pathology annotation was used as recorded and was not re-graded in this reanalysis; the operating pathological criteria and whether a minimum vessel count or a specific staining protocol was applied are documented from the source publication. Tumors without an MVI annotation were treated as missing, not automatically coded as MVI-negative, and excluded from the MVI complete-case model, with the count reported. Recurrence was encoded as a binary indicator in the logistic models (event recorded versus no recorded recurrence at last follow-up); where the source provides a time-to-recurrence, that variable is preferred in the prespecified follow-up analysis, because dichotomization discards timing information.
+[46] <Heading 2> Paired primary-recurrent spatial transcriptomics
+[47] <Normal> The ERP182302/E-MTAB-15756 dataset comprises 10x Visium CytAssist sections of formalin-fixed, paraffin-embedded (FFPE) tissue from post-transplant HCC, in which primary tumor (at transplantation) and recurrent tumor (at re-resection) were profiled together with matched spatial protein (antibody-derived tag) measurements; the four sections represent paired primary/recurrent material under tacrolimus-based immunosuppression, a setting distinct from resection-recurrence HCC. Feature-barcode matrices were processed with Space Ranger 2.1.1 against GRCh38 using Space Ranger-compatible workflows, and tissue positions were retained for spatial geometry. Spots were normalized to 10,000 counts and log-transformed. Program scores were calculated per spot, spatially smoothed across the six nearest neighbors, and used to identify recurrent spatial niches by K-means. The immunosuppressed, post-transplant context is explicitly considered when these niches are generalized to non-transplant HCC.
+[48] <Normal> Spatial relationships were quantified by bivariate Moran's I and neighborhood enrichment using 499 permutations. High-high co-localization was defined using the top quartile of each program. APOC1, SCD, FABP5, LCN2, SLC7A11, and GPX4 were analyzed against CD8 exhaustion, checkpoint, SPP1-TAM, CAF/ECM, and TLS programs. These analyses describe spatial structure and do not establish direct cell-cell contact.
+[49] <Normal> The independent multi-region Visium cohort GSE281759 (Seshachalam et al., 2026; PLANet study, NCT03267641, platform GPL24676, released 8 July 2025) comprises 17 fresh-frozen 10x Visium sections from four patients: six regions from one non-recurrent patient (A009, including one adjacent non-tumor region), five regions from an early-recurrent patient (B013), four regions from a second early-recurrent patient (C008), and a paired primary-recurrent pair (C004). Feature-barcode matrices were downloaded from GEO per-sample supplementary files, read in 10x Matrix Exchange format, and restricted to 27,224 on-tissue spots. Counts were normalized to 10,000 per spot and log-transformed. To make scores comparable across sections while retaining rank robustness, each gene was converted to a percentile rank across pooled spots. FABP5_TAM, LCN2_BARRIER, SLC7A11_MYELOID, GPX4_REDOX, LIPID_CORE, and CD8_T were each the mean percentile rank of their fixed members. To apply the same definition used in bulk cohorts, LIPID_EXCLUSION was calculated as the standardized difference between the LIPID_CORE and CD8_T percentile-rank scores; LIPID_CORE and CD8_T were also retained separately for component-level sensitivity analyses. Spatial weights were six-nearest-neighbor KNN weights built from full-resolution coordinates. Global and local Moran's I (999 permutations) quantified spatial autocorrelation and high-high hotspots. Because only four patients were available, recurrence contrasts were summarized at the patient level.
+[50] <Normal> Five prespecified sensitivity analyses addressed normalization, spatial unit, patient influence, and graph construction. (i) Within-region normalization was evaluated for the component programs; for LIPID_EXCLUSION, an additional composite sensitivity ranked LIPID_CORE and CD8_T within each region before taking their difference. (ii) Patient-level aggregation used both spot-count and region-equal weighting, exact patient permutation, and clustered or mixed models. (iii) The single adjacent non-tumor region A009N was removed and component scores were recomputed. (iv) Leave-one-patient-out analyses refitted the pipeline four times. (v) Region weighting and KNN k=4, 8, and 12 and a fixed-distance hex-grid graph were compared. Absolute patient-level weighting differences and corrected LIPID_EXCLUSION composite results are reported explicitly rather than assuming equivalence.
+[51] <Heading 2> Human HCC single-cell RNA sequencing
+[52] <Normal> GSE125449 was used for human cell-of-origin analysis. Two author-provided matrices were independently validated by gzip and dimension checks, restricted to hepatocellular carcinoma samples, and merged after matching 18,367 common gene symbols. Cells with author-provided labels (malignant, HPC-like, TAM, CAF, TEC, T/B, and other immune populations) were retained when classified. The final analysis included 3,821 HCC cells.
+[53] <Normal> Counts were normalized to 10,000 per cell and log-transformed. Expression was summarized by cell type and by sample × cell type to avoid treating all cells as independent patients. Genes with low detection were retained descriptively but not interpreted as absent. FABP5_TAM and SLC7A11-associated myeloid programs were distinguished from the expression of their eponymous single genes.
+[54] <Heading 2> Mouse single-cell cross-species analysis
+[55] <Normal> Cross-species evidence was obtained from the public mouse MASLD-HCC single-cell atlas GSE232182 (Sun et al., Nat Metab 2024; BioProject PRJNA971180). The atlas profiles chronological obesity-HCC progression in C57BL/6 mice fed a choline-deficient high-fat diet (CD-HFD) versus control diet across four 10x samples (GSM7317506-9; Illumina NovaSeq 6000, GPL24247). Because GEO provides the count matrices without author-level cell labels, we independently reprocessed all four samples in scanpy: 40,838 merged cells were reduced to 24,298 high-quality cells after standard QC (minimum genes per cell, minimum cells per gene, mitochondrial-fraction cutoff), clustered and marker-annotated into ten cell types; the authors had combined parenchymal and non-parenchymal cells at a 1:1 ratio before sequencing. Focus-gene expression and program scores were summarized by cell type, mouse results were used as orthogonal localization rather than as the basis for human target claims, and the full re-analysis is reproducible from the archived scripts.
+[56] <Heading 2> Statistical analysis
+[57] <Normal> Continuous variables were compared using Wilcoxon or Kruskal-Wallis tests where appropriate. Categorical variables were compared using Fisher's exact tests. Survival models used the survival package in R, and effect estimates are reported with 95% confidence intervals. Because five programs were tested for each endpoint, Benjamini-Hochberg-adjusted q values were computed within endpoint from the reported multivariable P values; nominal P and q are both presented, and q<0.05 was treated as the multiplicity-adjusted threshold. Proportional-hazards assumptions and influence diagnostics could not be re-tested from aggregate estimates and are acknowledged as a limitation. Enrichment used Benjamini-Hochberg correction. Spatial inference used permutation-based P values at the patient or region level. Two-sided P<0.05 was considered nominally significant. Analyses were performed in R 4.2.3 and Python 3.11 with documented package versions. Random seeds were fixed for spatial permutations, clustering, and single-cell control-gene sampling.
+[58] <Heading 2> Causal-inference analyses
+[59] <Normal> To test whether the anchor programs had evidence beyond association, we performed a prespecified sequence of Mendelian randomisation (MR), colocalisation, and mediation analyses. For forward cis-MR, independent cis-eQTL instruments for FABP5, LCN2, SLC7A11 and GPX4 were obtained from GTEx Liver (release 8; n=208) and harmonised to FinnGen release 12 HCC summary statistics (947 cases, 378,749 controls) on chromosome, position, and alleles; the lead independent cis-eQTL SNP per gene was used for the Wald ratio, with instrument strength summarised by the F statistic and direction assessed by Steiger testing. Because the four genes lie on different chromosomes and the HCC genome-wide significant loci do not overlap their cis regions, a shared-SNP multivariable MR and a reverse cis-MR were not identifiable and are not reported. Bayesian colocalisation (coloc.abf) compared eQTL and HCC association within each gene's cis window and summarised posterior probabilities PP.H0-PP.H4, with PP.H4 above 0.8 prespecified as evidence for a shared causal variant. Counterfactual mediation used g-computation with 1,000 bootstrap resamples on the complete TCGA cases, with the LIPID_CORE program as exposure, the CD8_CYTOTOXIC program (lower values indicating immune exclusion) as mediator, and PFI as the time-to-event outcome, adjusting for age, sex, stage, and grade; natural direct and indirect effects and the mediated proportion were reported.
+[60] <Normal> External CRISPR dependency. Genome-wide CRISPR-Cas9 knockout screen results (Chronos gene effect) were obtained for the anchor genes through the Open Targets Platform from the DepMap Portal and Project Score, restricted to the 25 HCC cell lines in the liver lineage. A gene effect below -0.5 was prespecified as a strong dependency; pan-essential status and per-line effects were recorded. Cell-line screens measure cell-autonomous proliferative fitness and do not assay multicellular microenvironment effects.
+[61] <Heading 2> Independent time-to-event validation (GSE14520)
+[62] <Normal> To test whether the two dominant programs carry prognostic information outside the discovery cohorts without re-selecting features, we froze the LIPID_EXCLUSION and LCN2_BARRIER definitions and applied them to the publicly available GSE14520 HCC cohort (Roessler et al., 2010; Affymetrix GPL3921; predominantly HBV-associated). Probes were mapped to gene symbols, multi-probe genes were averaged on the log2 scale, and only tumor samples were retained (n=225; 221 with complete survival). Program scores were recomputed with the identical rank-based procedure used for the bulk cohorts; DGAT2 lacked a platform probe, so the lipid core set was intersected to the six available genes. Univariate Cox models for recurrence-free survival (RFS) and overall survival (OS) were followed by multivariable models adjusted for age, sex, and TNM stage. Proportional-hazards assumptions were checked with scaled Schoenfeld residuals.
+[63] <Heading 2> Reference-based spatial deconvolution (RCTD)
+[64] <Normal> Cell-type composition of the 17 GSE281759 Visium regions was estimated with spacexr/RCTD (full mode). A reference was built from GSE125449 by merging the two single-cell sets, removing unclassified cells and cells with fewer than 100 UMIs, and aligning shared genes, yielding 9,752 cells across seven annotated types (B cell, CAF, HPC-like, Malignant cell, T cell, TAM, TEC). Per-spot type weights were merged across regions and joined to the program scores on region and barcode. We computed Spearman correlations between each program and the weights of its predicted constituent cell types, contrasted top- versus bottom-quartile spots, aggregated correlations at the patient level, and performed leave-one-patient-out (LOPO) sensitivity runs.
+[65] <Heading 2> Independent single-cell replication (GSE149614)
+[66] <Normal> Program cell-type assignment was independently assessed in GSE149614 (10 patients; 71,915 cells; six annotated types). The raw count matrix was normalized to log1p counts per 10,000 (logCP10K), and each program was scored as the mean logCP10K of its member genes. We then tested whether the lipid program was highest in Hepatocyte cells and whether the FABP5 and SLC7A11 programs were highest in Myeloid cells, both globally and per patient.
+[67] <Heading 2> Treatment-response spatial cohort (GSE238264)
+[68] <Normal> To relate the programs to immunotherapy response, we analyzed GSE238264, a seven-patient Visium cohort of neoadjuvant cabozantinib plus nivolumab (four responders, three non-responders). After confirming gene coverage, per-spot FABP5_TAM, LCN2_BARRIER, and LIPID_CORE scores were computed as mean logCP10K. Because the patient is the independent experimental unit, response groups were compared on patient-mean scores using an exact two-sided Mann-Whitney test; within-patient standardized spot distributions were used only for descriptive support.
+[69] <Heading 2> Multi-cohort robustness synthesis and incremental prediction
+[70] <Normal> The frozen programs and their prespecified directions were evaluated without re-selection in three independent HCC tumor cohorts (GSE14520, GSE76427, GSE10141). Per-one-standard-deviation Cox hazard ratios were estimated within each cohort and combined on the log scale using inverse-variance random-effects (DerSimonian-Laird) and fixed-effects pooling, with Cochran Q, tau-squared, and I-squared describing between-cohort variation. Because each endpoint rested on only two or three cohorts, random-effects estimates and I-squared are imprecise and unstable; this step is therefore framed as a multi-cohort robustness synthesis rather than a formal meta-analysis, with fixed-effects results reported as a sensitivity reference. Hierarchical models added age and sex (M1) and then clinical stage (M2). Incremental prediction over a clinical base model (age + sex + stage) was assessed by Harrell C-index, time-dependent ROC AUC, and continuous NRI and IDI with perturbation confidence intervals. Required event counts and achievable power were derived from the Schoenfeld sample-size formula. GSE140901 was excluded because its NanoString panel covered the focal programs inadequately (LIPID 1/7, GPX4 0/7).
+[71] <Heading 2> Data provenance and software versions
+[72] <Normal> Accessions, platform versions, reference builds, access dates, and citations for every resource are given in the data provenance table (Table S1); the software package versions are frozen in requirements.txt.
+[73] <Heading 1> Results
+[74] <Heading 2> Candidate discovery identified a strongly immune-connected network
+[75] <Normal> Differential expression in TCGA-LIHC yielded 155 genes at FDR<0.05 and |log2FC|>1. Integration with co-expression modules produced 179 candidate genes for network analysis. The STRING network contained 179 nodes and 3,470 edges after isolated-node removal. Consensus CytoHubba ranking placed CD4, IFNG, CD8A, PTPRC, CCL5, CD86, CCR7, GZMB, CXCL10, and CCR5 at the top of the network, indicating that the candidate set was dominated by lymphocyte activation, chemokine signaling, and antigen-presentation topology.
+[76] <Normal> The network therefore supplied an immune-context scaffold against which the focal lipid and stromal programs could be evaluated, rather than a mechanism in itself.
+[77] <Heading 2> Co-expression modules separated immune, stromal, and lipid traits
+[78] <Normal> Module-trait analysis identified distinct axes. The turquoise module correlated with SPP1_TAM (r=0.706), CD8 exhaustion (r=0.665), and CAF/ECM (r=0.515). The yellow module was dominated by CAF/ECM (r=0.926), whereas the green module correlated most strongly with the lipid program (r=0.515). These patterns supported the existence of a stromal-immune module and a separate lipid-associated module rather than a single undifferentiated co-expression program.
+[79] <Heading 2> Functional enrichment supported immune-barrier biology
+[80] <Normal> Of 179 candidate genes, 179 mapped to Entrez identifiers. GO-BP analysis produced 724 significant terms, led by leukocyte cell-cell adhesion (FDR=5.97×10^-46), regulation of T-cell activation (FDR=7.62×10^-46), and leukocyte migration (FDR=4.66×10^-31). KEGG analysis identified 20 significant terms, including cytokine-cytokine receptor interaction (FDR=3.46×10^-17), chemokine signaling (FDR=3.36×10^-12), and antigen processing and presentation (FDR=1.88×10^-11). Reactome analysis identified 56 terms, including chemokine receptor binding (FDR=6.03×10^-17), interleukin signaling (FDR=7.22×10^-17), CD28-family costimulation (FDR=1.72×10^-10), and PD-1 signaling (FDR=1.99×10^-10).
+[81] <Normal> Because highly connected immune genes naturally dominate enrichment, we treated this as pathway context and evaluated the compartment-specific programs separately.
+[82] <Heading 2> TCGA resolved into three immune-metabolic ecosystems
+[83] <Normal> K-means clustering of 21 immune, stromal, and metabolic features identified three TME classes in TCGA-LIHC (Table S2).
+[84] <Normal> 
+[85] <Normal> The class profile supported a biologically coherent three-state model rather than a single hot-cold continuum. The immune-hot class showed coordinated activation of cytotoxic, antigen-presentation, TLS, and checkpoint programs. The stromal class combined matrix and endothelial programs with reduced CD8 signal. The lipid-metabolic/immune-low class had high LIPID and low immune-effector features.
+[86] <Normal> PFI differed across classes (log-rank P=0.019). Relative to immune-hot tumors, lipid-metabolic/immune-low tumors had an HR of 1.64 (95% CI 1.07-2.53; P=0.023). The stromal class had an intermediate HR of 1.13 (95% CI 0.71-1.78). OS did not differ significantly across classes, indicating endpoint specificity.
+[87] <Normal> Independent clustering of CLCA produced 63 immune-hot, 59 stromal/immune-excluded, and 117 lipid-metabolic/immune-low tumors. Recurrence rates were 40.5%, 46.7%, and 44.3%, respectively (Fisher P=0.177). MVI rates were 47.6%, 50.8%, and 60.3% (Fisher P=0.310). The direction of the MVI gradient was consistent with TCGA, but the external cohort did not provide statistically significant class-level discrimination.
+[88] <Heading 2> The two dominant axes had different clinical endpoints
+[89] <Normal> In TCGA, univariable analysis showed that LIPID_EXCLUSION was associated with PFI (HR 1.30, 95% CI 1.08-1.57; P=0.005). In the five-program multivariable model, LIPID_EXCLUSION remained independently associated with shorter PFI (HR 1.28, 95% CI 1.04-1.56; P=0.018), whereas FABP5_TAM, LCN2_BARRIER, SLC7A11_MYELOID, and GPX4_REDOX were not independently associated with PFI. In the corresponding five-program multivariable OS model, no program remained significant (all P>0.10); nominal univariable OS associations for GPX4_REDOX (P=0.029) and SLC7A11_MYELOID (P=0.049) did not persist and are treated as exploratory.
+[90] <Normal> In CLCA, the pattern differed by endpoint. LCN2_BARRIER was independently associated with recurrence (OR 1.72, 95% CI 1.23-2.47; P=0.002). LIPID_EXCLUSION was not associated with recurrence in CLCA (OR 0.91, 95% CI 0.65-1.26; P=0.560), and none of the five programs was independently associated with MVI after adjustment. This discordance was not treated as a failure of the model; it indicated that the lipid axis and the stromal barrier axis capture different clinical processes.                                               
+[91] <Normal> Figure 8. Endpoint-stratified forest plot of the bulk clinical associations.
+[92] <Normal> Figure 9. Causal-inference analyses. (A) Forward cis-MR Wald-ratio odds ratios with 95% CIs for the four anchor genes (GTEx Liver eQTL to FinnGen R12 HCC). (B) Bayesian colocalisation posterior probability PP.H4 against the 0.8 threshold. (C) Counterfactual mediation natural direct (NDE), natural indirect (NIE), and total (TE) hazard ratios. All analyses are interpreted as negative; no independent causal effect was established.
+[93] <Normal> Figure 10. External CRISPR dependency in HCC cell lines (DepMap/Project Score, Chronos). (A) Per-line gene effect for LCN2, SLC7A11 and GPX4 across 25 HCC lines; diamonds mark the mean and the dashed line is the -0.5 dependency cutoff. (B) Fraction of lines with strong dependency. GPX4 is a strong dependency in 60% of lines; LCN2 and SLC7A11 are not cell-autonomous dependencies.
+[94] <Normal> 
+[95] <Heading 2> A single composite EcoScore did not generalize
+[96] <Normal> As an exploratory discrimination check only (no calibration or decision-curve/clinical-utility analysis was performed), the composite score derived from TCGA PFI did not meaningfully discriminate recurrence or MVI in CLCA:
+[97] <Normal> • recurrence AUC=0.562 (95% CI 0.479-0.645);
+[98] <Normal> • MVI AUC=0.567 (95% CI 0.494-0.640);
+[99] <Normal> • recurrence OR for the composite score=0.47 (95% CI 0.13-1.68; P=0.252).
+[100] <Normal> The failure was biologically informative. LCN2_BARRIER had a positive external recurrence association, whereas LIPID_EXCLUSION did not. Combining programs with different endpoint directions attenuated the signal. We therefore removed the composite score from the primary interpretative model and reported the two axes independently.
+[101] <Heading 2> The immune-metabolic classes mapped to distinct ecological programs
+[102] <Normal> Program scores differed systematically across TME classes. Immune-hot tumors had the highest FABP5_TAM score (mean 0.84) and the lowest LIPID_EXCLUSION score (-1.30). Stromal/immune-excluded tumors had the highest LCN2_BARRIER score (0.71). Lipid-metabolic/immune-low tumors had the highest LIPID_EXCLUSION score (0.36) and low FABP5_TAM and LCN2_BARRIER scores.
+[103] <Normal> SLC7A11_MYELOID and GPX4_REDOX were not class-defining. Their scores differed little across TME classes, consistent with a context or vulnerability program rather than a dominant ecological axis.
+[104] <Heading 2> Paired Visium data identified recurrent stromal and lipid boundaries
+[105] <Normal> The paired primary-recurrent Visium sample contained three spatial niches: immune-exhausted/TLS hotspot, immune-mixed interface, and lipid-myeloid-stromal. Niche proportions were similar between primary and recurrent tissue (8.7% vs 9.1%, 41.9% vs 41.6%, and 49.4% vs 49.2%, respectively), but the relationships among programs changed.
+[106] <Normal> The negative spatial association between LIPID and CD8 exhaustion strengthened from bivariate Moran's I=-0.319 in primary tissue to -0.461 in recurrent tissue. The checkpoint-CD8 association increased from 0.163 to 0.462. CAF/ECM-CD8 changed from -0.029 to +0.077 with neighborhood enrichment increasing from 0.94 to 1.34; SPP1-TAM-CD8 neighborhood enrichment increased from 0.89 to 1.16. These changes suggest a transition from simple exclusion toward a boundary state in which stromal and immune programs are co-organized rather than globally separated.
+[107] <Normal> At the focal-gene level, recurrent APOC1 showed strong negative spatial associations with CD8 exhaustion (-0.456) and checkpoint programs (-0.442). Recurrent LCN2 showed positive associations with CAF/ECM (0.557), SPP1-TAM (0.413), and TLS (0.254). FABP5 showed weak spatial clustering, whereas SLC7A11 was sparse. GPX4 was broadly distributed and positively associated with CAF/ECM (0.366) and SPP1-TAM (0.247), consistent with a redox-defense background rather than a discrete niche.
+[108] <Heading 2> Multi-region Visium across four patients reproduced spatially structured programs (GSE281759)
+[109] <Normal> Across the 17 sections, 27,224 on-tissue spots passed the tissue mask (937-2,356 spots per region; Table 4). Global Moran's I for the six spatial scores ranged from 0.017 to 0.557; 99 of 102 region-program pairs were significant at P<0.05. SLC7A11_MYELOID was not significant in C004T1R (P=0.080) or C008T3 (P=0.054), and CD8_T was not significant in C008T3 (P=0.128). The bulk-consistent LIPID_EXCLUSION composite was spatially autocorrelated in all 17 regions (Moran's I 0.060-0.489; all permutation P=0.001). These programs therefore behave as spatially organized states rather than random spot-level variation, with SLC7A11-associated myeloid signal remaining the weakest and most localized.
+[110] <Normal> Patient-level region-equal pseudobulk clarified the direction of the recurrence contrast. For the bulk-consistent LIPID_EXCLUSION definition, patient scores were -0.219 (A009, non-recurrent), +0.340 (B013), +0.932 (C004), and -0.177 (C008); spot-weighted totals differed by at most 0.099 but preserved the same patient ranking. FABP5_TAM and LCN2_BARRIER were concordantly higher than A009 in B013 and C008, whereas LCN2_BARRIER was the only program higher than A009 in all three recurrent patients (B013 +0.210, C008 +0.112, C004 +0.055). LIPID_EXCLUSION and FABP5_TAM were each higher than A009 in two of three recurrent patients.
+[111] <Normal> Using spot-weighted patient pseudobulk, the recurrent-minus-non-recurrent effect was +0.617 for corrected LIPID_EXCLUSION (exact permutation P=0.75) and +0.134 for LCN2_BARRIER (P=0.50); region-equal effects were +0.584 and +0.125, respectively. The exact 1-versus-3 patient permutation was not significant for any program. Patient-intercept mixed models also attenuated spot-level significance: LIPID_EXCLUSION P=0.418 and LCN2_BARRIER P=0.121, with effects retaining the same direction. The recurrence evidence is therefore descriptive consistency across patients, not population-level statistical validation.
+[112] <Normal> C004 illustrates the between- and within-patient heterogeneity. As a patient, C004 had higher corrected LIPID_EXCLUSION (+1.151 versus A009) and LCN2_BARRIER (+0.055) but lower FABP5_TAM (-0.079) and the lowest GPX4_REDOX score of all four patients (-0.119). Within C004, the recurrent region scored below the matched primary region for corrected LIPID_EXCLUSION (-0.794), LCN2_BARRIER (-0.075), and FABP5_TAM (-0.046), with only CD8_T slightly higher (+0.011). These contradictory directions may reflect biological heterogeneity, region composition, or measurement variation; they preclude a simple 'recurrent equals higher' rule.
+[113] <Normal> Finally, the eponymous single genes did not substitute for their programs. Across all pooled spots, Spearman correlation between a gene's log expression and its named multi-gene program was moderate for FABP5 (r=0.532) and weak for SLC7A11 (r=0.371) and LCN2 (r=0.291); FABP5, LCN2, and SLC7A11 were undetected in a large fraction of spots even where their programs were continuously present. This quantitatively supports the framing used throughout the manuscript: FABP5, LCN2, and SLC7A11 are anchor genes of multi-gene ecological states, not cell-type-specific single-gene markers.
+[114] <Normal> Region-level means, Moran's I, permutation P values, and hotspot fractions are summarized in Table 4, and the corresponding multi-region visualizations are shown in Figure 7.
+[115] <Heading 3> Sensitivity analyses of the spatial unit of analysis
+[116] <Normal> To test whether pooled-spot results were driven by normalization, the single non-tumor region, individual patients, or graph construction, sensitivity analyses were run on the six spatial component scores (LIPID_CORE, FABP5_TAM, LCN2_BARRIER, SLC7A11_MYELOID, GPX4_REDOX, and CD8_T); a composite-specific within-region check was added for the corrected LIPID_EXCLUSION definition. All values were generated by the versioned scripts in the public repository.
+[117] <Normal> Within-region normalization. Ranking each gene independently within every section produced highly concordant component scores across all 102 region-program combinations (median spot-level Spearman r=0.980; minimum 0.814), and Moran's I retained its sign in every case. For the corrected LIPID_EXCLUSION composite, ranking LIPID_CORE and CD8_T within region before differencing produced a median correlation of 0.975 (minimum 0.918), 100% Moran-sign agreement, median absolute Moran change of 0.025, and maximum change of 0.198. Spatial autocorrelation therefore does not depend on pooled ranking.
+[118] <Normal> Patient-level aggregation and hierarchical models. Spot-count and region-equal weighting preserved identical patient ordering; the largest absolute patient-level difference was 0.099 for corrected LIPID_EXCLUSION. Recurrent-minus-non-recurrent effects were +0.617 (spot-weighted) and +0.584 (region-equal), a difference of 0.032. With only four patients, exact permutation was not significant for any program. Patient-intercept mixed models attenuated spot-level significance for LCN2_BARRIER (coefficient 0.134, P=0.121) and corrected LIPID_EXCLUSION (P=0.418). Spot-level P values are therefore optimistic relative to the patient-level effective sample size.
+[119] <Normal> Excluding the non-tumor region. Dropping A009N and recomputing the global ranking (25,510 spots, 16 regions) preserved regional rankings almost perfectly (Spearman >=0.994 for means and >=0.988 for Moran's I), with no region-mean changing by more than 0.009, no Moran's I by more than 0.010, and no patient pseudobulk value by more than 0.010. The single non-tumor section does not drive the findings.
+[120] <Normal> Leave-one-patient-out analysis. Across the four LOPO folds and the baseline, region-program means varied by at most 0.119 and Moran's I by at most 0.085; patient pseudobulk values moved by at most 0.108 without changing patient ordering. Omitting A009 leaves no non-recurrent patient, so the recurrence contrast is not estimable in that fold, but the spatial-state structure and relative program patterns remain stable, indicating that no single patient dominates the analysis.
+[121] <Normal> Region-size weighting and neighborhood definition. Region-equal and spot-count-weighted summaries differed by at most 0.008 overall (0.021 at the patient level). Recomputing Moran's I under k=4, 8, and 12 KNN graphs changed the index by at most 0.020, 0.048, and 0.076 respectively, with 99-100% sign agreement. The fixed-distance hex-grid graph (median six neighbors; 95 of 27,224 spots, 0.35%, were edge islands) matched k=6 closely (maximum difference 0.028; 100% sign agreement). Neither region-size weighting nor the neighbor definition materially alters the conclusions.
+[122] <Normal> Across all five sensitivity frameworks, the central observation-that the multi-gene programs form reproducible, spatially structured ecological states, with co-organized macrophage and barrier programs as the most consistent recurrence-associated signal-remained intact, while spot-level significance was shown to be optimistic relative to the four-patient effective sample size.
+[123] <Heading 2> Human scRNA localized the programs and separated them from single-gene expression
+[124] <Normal> The human HCC single-cell analysis included 3,821 cells and 18,367 genes. The results separated gene-level expression from program-level enrichment (Table 3).
+[125] <Normal> 
+[126] <Normal> APOC1 and SCD therefore anchor the lipid axis and LCN2/SPP1/CAF define a niche-level program, while the individual genes LCN2 and SLC7A11 are not cell-type-specific markers.
+[127] <Heading 2> Mouse single-cell data provided orthogonal localization
+[128] <Normal> tested the lineage distribution of the anchor genes.
+[129] <Heading 2> Causal-inference analyses did not establish independent causal effects
+[130] <Normal> Forward cis-MR provided no significant causal effect of any anchor gene on HCC. The lead independent cis-eQTL SNP yielded Wald-ratio odds ratios of 1.17 (95% CI 0.83-1.64; p=0.364) for FABP5, 1.02 (0.61-1.71; p=0.939) for LCN2, 1.11 (0.83-1.47; p=0.475) for SLC7A11, and 0.90 (0.77-1.05; p=0.186) for GPX4. Steiger tests supported the exposure-to-outcome direction for all four instruments (all p<0.001), although the outcome-side variance explained was very small. A multi-SNP panel for GPX4 returned a nominally significant inverse-variance estimate, but its ten SNPs lie within 10 kb, belong to a single SuSiE credible set, and include near-perfect proxies (r2 approximately 1); with the linkage disequilibrium unmodelled the standard independence assumption is invalid and the precision is overstated, so this is not treated as causal evidence.
+[131] <Normal> Colocalisation did not identify a shared causal variant. PP.H4 was 0.018 for FABP5, 0.015 for LCN2, 0.107 for SLC7A11, and 0.029 for GPX4, all far below the 0.8 threshold; for GPX4 the posterior mass concentrated on an eQTL-only signal and two distinct causal variants (PP.H1 and PP.H3) rather than a shared one. These results indicate that the liver eQTL and HCC signals at these loci are not driven by the same variant.
+[132] <Normal> Counterfactual mediation did not support the proposed lipid-to-CD8-exclusion pathway. The exposure-to-mediator coefficient was essentially null (alpha=-0.021; 95% CI -0.189 to 0.107), whereas higher CD8_CYTOTOXIC was independently associated with lower progression hazard (theta_M=-0.311; -0.540 to -0.096). The natural indirect effect hazard ratio was 1.007 (0.959-1.057) and the natural direct effect hazard ratio was 1.077 (0.815-1.271), neither significant; the estimated mediated proportion was 0.081 with a wide interval spanning zero (-1.472 to 1.707). The pathway therefore fails at the first step, and the bulk data do not show that the lipid program drives CD8 exclusion.
+[133] <Normal> 
+[134] <Heading 2> External CRISPR screens identify GPX4 as a cell-autonomous dependency
+[135] <Normal> To test whether the anchor genes carry cell-autonomous functional relevance, we queried genome-wide CRISPR knockout screens across 25 HCC cell lines (DepMap/Project Score, Chronos gene effect; a value below -0.5 indicates a strong dependency). GPX4 showed a mean gene effect of -0.636 and was a strong dependency in 15 of 25 lines (60%), including HuH-7 (-1.261), HLF (-1.195), and Hep G2 (-0.855), consistent with its central role in ferroptosis defense. In contrast, LCN2 (mean -0.079) and SLC7A11 (mean +0.100) had no line below the dependency threshold (0/25), and FABP5 lacked liver-screen coverage. The pattern is internally coherent: GPX4 is a broad tumor-cell-autonomous dependency, whereas the other anchor genes are not required for cancer-cell proliferation in monoculture and instead mark multicellular ecological states that cell-line screens cannot capture.
+[136] <Normal> 
+[137] <Heading 2> Independent validation, deconvolution, and treatment-response analyses
+[138] <Normal> The frozen programs retained directionally consistent prognostic information in the independent GSE14520 cohort. In univariate models (n=221), higher scores predicted adverse RFS for both LIPID_EXCLUSION (HR 1.36, 95% CI 1.12-1.65, p=0.0020) and LCN2_BARRIER (HR 1.26, 1.06-1.50, p=0.0096), with parallel results for OS (LIPID HR 1.40, p=0.0062; LCN2 HR 1.34, p=0.0072). After adjustment for age, sex, and TNM stage (n=173), point estimates remained above one but confidence intervals included the null for all four models (p ranging 0.072 to 0.66), reflecting reduced power and absorption of the program effect by TNM stage. The LIPID_EXCLUSION OS model violated the proportional-hazards assumption (Schoenfeld p=0.008), so its hazard ratio should be read as an average effect.
+[139] <Normal> Reference-based deconvolution supported the predicted cellular sources across 27,193 spots. LCN2_BARRIER tracked strongly with CAF (pooled Spearman rho=0.66) and TAM (rho=0.57), FABP5_TAM with TAM (rho=0.64), while LIPID_EXCLUSION correlated positively with Malignant-cell weight (rho=0.19) and negatively with T-cell weight (rho=-0.17). All five relationships matched their expected direction in four of four patients, and every direction was preserved under leave-one-patient-out analysis. Quartile contrasts were concordant: high-LCN2 spots carried roughly twice the CAF weight of low-LCN2 spots (0.104 vs 0.055), whereas high-LIPID spots had about one quarter of the T-cell weight (0.0076 vs 0.0293) with higher Malignant-cell weight (0.798 vs 0.606).
+[140] <Normal> The independent GSE149614 single-cell cohort reproduced the lineage assignments. All 26 targeted genes were detected. FABP5_TAM and SLC7A11_MYELOID were highest in Myeloid cells in 10 of 10 patients, and the lipid program was highest in Hepatocyte cells in 9 of 10 patients; the single exception (HCC08, which included a portal-vein tumor thrombus) showed marginally higher lipid scores in myeloid cells. Globally, mean lipid scores were 1.16 in Hepatocyte versus 0.79 in Myeloid cells, and FABP5 scores were 1.71 in Myeloid versus 0.66 in Hepatocyte cells.
+[141] <Normal> In the treatment-response cohort, FABP5_TAM was higher in all four responders than in any of the three non-responders, a complete separation with patient-mean scores of 0.88 versus 0.58 (exact Mann-Whitney p=0.057, the attainable lower bound for a 4-versus-3 design). LCN2_BARRIER was directionally higher in responders but heterogeneous and non-significant (0.57 vs 0.14, p=0.40), whereas LIPID_CORE did not separate the groups (p=0.63).
+[142] <Normal> 
+[143] <Normal> Figure 11. Stage A computational strengthening (independent validation, spatial deconvolution, single-cell replication, and treatment response).
+[144] <Normal> Figure 12. Multi-cohort robustness synthesis using random-effects pooling (univariable). Per-cohort and pooled hazard ratios for OS and RFS are shown for LIPID_EXCLUSION and LCN2_BARRIER, with I-squared and Cochran Q summarizing variation; given the two-to-three-cohort size, these heterogeneity statistics are descriptive rather than definitive.
+[145] <Heading 2> Multi-cohort robustness synthesis supports a primary lipid axis but not a barrier axis
+[146] <Normal> Combining the three independent cohorts showed that LIPID_EXCLUSION retained directionally consistent, low-heterogeneity prognostic information. The random-effects pooled HR was 1.234 (95% CI 1.009-1.509; P=0.041; I-squared=12.3%) for OS and 1.272 (95% CI 1.056-1.532; P=0.011; I-squared=17.5%) for RFS; fixed-effects estimates gave the same conclusion. In contrast, LCN2_BARRIER did not combine to a detectable effect: OS HR 1.008 (95% CI 0.705-1.440; P=0.97; I-squared=72.6%; Cochran Q P=0.026) and RFS HR 1.099 (P=0.55; I-squared=71.4%), with GSE14520 positive but GSE76427 and GSE10141 reversed. With only two to three cohorts per endpoint, these pooled estimates and I-squared values should be read as a robustness summary rather than precise meta-analytic quantities.
+[147] <Normal> After hierarchical adjustment, the pooled HRs attenuated to 1.10-1.14 and none remained significant. Incremental prediction over the clinical base model was limited: changes in C-index were mostly within plus/minus 0.02 and time-dependent AUC within plus/minus 0.05, while continuous NRI and IDI were non-significant throughout (smallest P=0.108).
+[148] <Normal> Power analysis distinguished two different reasons for non-significance. The univariable LIPID RFS analysis already reached approximately 80% power at 135 events (OS 60% at 110 events), whereas 80% power for the adjusted models would require roughly 457-885 events. For LCN2_BARRIER, the observed effect was itself near the null, so achievable power was only 0.03-0.19 and enlarging the sample would estimate a near-unit HR more precisely rather than reveal a hidden association. The strongest signals concentrated in the HBV-majority cohort, which is consistent with but does not establish an etiology-dependent effect, because platform, treatment era, stage, and follow-up also differ across the cohorts.
+[149] <Normal> 
+[150] <Normal> Figure 12. Multi-cohort robustness synthesis across the independent HCC cohorts (univariable). Left column, LIPID_EXCLUSION: cohort estimates are concordant and combine to significant OS and RFS hazards with low I-squared. Right column, LCN2_BARRIER: cohort directions diverge and the pooled estimates are near unity with high heterogeneity, which is interpreted descriptively given the small number of cohorts.
+[151] <Heading 1> Discussion
+[152] <Normal> This study reframes HCC immune evasion as a problem of ecological compartmentalization rather than additive risk. Two mechanistically distinct, non-additive programs recur across bulk, spatial, single-cell, and cross-species layers: a lipid-rich CD8-low program and a LCN2/SPP1/CAF-linked stromal program. Each carries its own spatial organization and clinical endpoint, and neither can be substituted by its eponymous single gene. This separation is the central result. It explains why collapsing the programs into one classifier fails, and it converts several apparent negative findings, namely the null composite score, the null MR/colocalisation/mediation results, and the sparse single-gene signals, into a coherent methodological statement about what program-level summaries can and cannot support.
+[153] <Normal> APOC1/SCD-high malignant regions therefore mark an immune-excluded ecological state associated with PFI.
+[154] <Normal> The LCN2/SPP1/CAF axis has a different logic. LCN2 transcripts were sparse in human HCC, and LCN2 was not a CAF-specific gene. In contrast, the composite LCN2_BARRIER program was strongly enriched in CAF and correlated with SPP1-TAM and TLS programs in recurrent tissue. This pattern is compatible with a secreted or paracrine barrier in which LCN2 is one component of a broader inflammatory-stromal neighborhood. SPP1 has been linked to fibroblast chemotaxis and activation in HCC [14], while POSTN+ CAFs have been associated with immunotherapy efficacy [15]. These studies support the plausibility of the barrier model but do not replace direct perturbation experiments.
+[155] <Normal> FABP5 illustrates why program-level and gene-level statements must be separated. FABP5_TAM was highest in TAM, consistent with a lipid-loaded myeloid state, but FABP5 transcripts were also present in CAF and endothelial cells. FABP5 may therefore affect multiple lipid-handling compartments, and its therapeutic interpretation should depend on which cell type is perturbed. The same caution applies to SLC7A11: the SLC7A11-associated myeloid program was prominent in TAM, but SLC7A11 transcripts were sparse and malignant-biased. SLC7A11 may be a marker of a broader redox state rather than a specific cell lineage.
+[156] <Normal> GPX4 behaved as a broad redox-defense background. It was expressed across malignant, myeloid, endothelial, and fibroblast compartments, and its spatial associations were not restricted to one niche. This does not exclude a therapeutic role for ferroptosis modulation, but it argues against treating GPX4 as an independent HCC ecological axis.
+[157] <Normal> The external failure of the composite EcoScore is a useful methodological result. Many transcriptomic studies combine mechanistically distinct programs into a single score and interpret a modest AUC as evidence of clinical utility. Our data show that such a score can obscure opposing associations. The negative-control design-a composite score derived in one cohort and tested unchanged in another-provided a stronger interpretation than post hoc score optimization.
+[158] <Normal> The immune classification also highlights endpoint heterogeneity. The lipid-metabolic/immune-low class was associated with PFI in TCGA, but class-level recurrence and MVI differences in CLCA were not statistically significant. This may reflect differences in cohort composition, treatment, follow-up, and event definitions. It also suggests that the lipid axis is more closely related to progression biology than to binary recurrence status. Future studies should use time-to-recurrence endpoints and harmonized clinical annotations.
+[159] <Normal> The multi-cohort synthesis therefore organizes the two axes into a primary and a secondary ecological state rather than two equally strong clinical markers. The lipid-exclusion program is the only axis that combines across cohorts with concordant direction and low heterogeneity, whereas the LCN2 barrier is cohort- and endpoint-specific. Its stronger signal in the HBV-majority cohort raises, but does not test, the possibility of etiology dependence; because platform, treatment era, stage, and follow-up differ as well, resolving this question needs prospective, etiology-balanced cohorts rather than additional retrospective data mining.
+[160] <Normal> The single-cell data carry a clear implication for target selection. The FABP5 and SLC7A11 programs are myeloid-enriched even though the individual genes are not lineage-specific, so a program-level biomarker identifies a vulnerable ecological state while a single-gene drug target must be evaluated in the cell type in which it is expressed.
+[161] <Normal> Identifying the operative mediator will require ligand-receptor inference, multiplex protein imaging, and perturbation.
+[162] <Heading 2> Limitations
+[163] <Normal> Several limitations should be considered. The spatial and single-cell cohorts are small, derive from selected post-transplant donors with author-provided labels, and support hypothesis generation rather than population-level inference, while detection dropout may affect sparse transcripts such as LCN2. The external CRISPR data come from cancer-cell monocultures and establish cell-autonomous dependency only; they cannot capture the multicellular immune and stromal effects that define the ecological states. No new multiplex immunofluorescence or perturbation experiment was performed, and the mouse MASLD-HCC model does not fully recapitulate human heterogeneity. TCGA and CLCA differ in platform, ethnicity, treatment era, and endpoint, so PFI and recurrence are not interchangeable; because CLCA lacks follow-up times for recurrence-free patients, time-to-event and competing-risk models cannot be fitted. MR, colocalisation, and mediation yielded no significant causal effect, shared causal variant, or indirect pathway. Because only aggregate estimates were available for the bulk clinical models, proportional-hazards assumptions and influence diagnostics could not be re-assessed, and the Benjamini-Hochberg q values reported here are derived from the published multivariable P values rather than re-fitted models; after this correction the LIPID_EXCLUSION-PFI association no longer meets q<0.05 (q=0.09) and should be regarded as suggestive. The reported effects are therefore modest, endpoint-specific ecological associations that require confirmation in larger independent cohorts with dedicated imaging and functional validation.
+[164] <Normal> The independent GSE14520 associations were statistically significant only in univariate analyses; after adjustment for TNM stage they did not remain significant, indicating limited incremental value beyond stage in that smaller cohort. The deconvolution and single-cell replication cohorts remain small (four and ten patients, respectively), and the treatment-response cohort contains only seven patients, for which the exact test cannot reach p<0.05; these analyses establish reproducibility of direction and cellular assignment rather than independent causal or definitively validated clinical effects.
+[165] <Normal> Two distinct mechanisms underlie the non-significant estimates and should not be conflated: adjusted models are limited by event counts (80% power would require several hundred additional events), whereas the LCN2 barrier shows an observed effect near the null that sample size alone is unlikely to resolve. The available NanoString cohort could not be used because its 787-gene panel covers only a minority of the focal metabolic and stromal programs, and the apparent etiology dependence (HBV versus non-HBV cohorts) is based on a small number of cohorts and may itself reflect treatment, stage, or platform differences rather than a causal etiologic effect. Finally, the two-to-three-cohort synthesis is too small for stable random-effects estimation or reliable I-squared, so it is presented as a multi-cohort robustness check rather than a formal meta-analysis, and the remaining platform, treatment-era, and endpoint differences cannot be fully separated from biology with the available data.
+[166] <Heading 1> Validation gaps and prespecified next experiments
+[167] <Heading 2> Multi-patient spatial validation (GSE281759)
+[168] <Normal> Status: completed. All 17 regions across the four patients (A009, B013, C004, C008) were analyzed with the prespecified pipeline. Per-spot global-rank program scores, six-neighbor Moran's I and local hotspots (999 permutations), within-region co-localization, and descriptive recurrent-versus-non-recurrent contrasts with regions nested within patients are reported in the Results (GSE281759) and Table 4; the patient is retained as the inferential unit and the four-patient sample is treated as exploratory.
+[169] <Heading 2> Multiplex immunofluorescence on independent HCC tissue
+[170] <Normal> Independent multiplex immunofluorescence (mIF) is prespecified to test the spatial predictions directly in tissue; this experiment has not yet been run and no mIF results are reported. After institutional ethics approval and confirmation of formalin-fixed paraffin-embedded blocks, 20-40 independent HCC cases will be studied, each with matched tumor core, invasive front, and, where available, adjacent non-tumor regions on serial sections. The paired within-patient design is the unit of analysis: 20 cases give a stable estimate of moderate paired effects, while extending to 40 permits stratification by recurrence and microvascular invasion; the final count will be locked by a formal power calculation using pilot effect sizes before the panel is registered.
+[171] <Normal> Three spectral panels will be run on serial sections, each with DAPI and four target markers, with the antibody clones, catalog and lot numbers, and titrations fixed and registered before readout. Panel 1 (lipid axis versus T cells) stains APOC1, SCD, CD8, and PD-1 to test whether APOC1/SCD-rich regions are CD8-poor and PD-1 enriched. Panel 2 (barrier/CAF) stains LCN2, SPP1, POSTN, and FAP to test co-localization of LCN2 with the stromal barrier network. Panel 3 (macrophage versus T cells) stains FABP5, CD68, CD163, and CD8 to test FABP5 localization to CD68/CD163 macrophages and their spatial relationship to CD8 cells. The markers are treated as anchors of the multi-gene programs, not as single-gene lineage proof.
+[172] <Normal> Staining will use tyramide-based sequential labeling with antibody stripping between cycles, spectral unmixing against single-marker reference slides, and isotype and no-primary controls; cases will be randomized across batches and acquired at fixed exposure and resolution on a multi-spectral imaging platform. Single-stain controls, tissue controls, and batch reference slides will be included in every run, and any marker failing pre-registered quality thresholds will be repeated before unblinding.
+[173] <Normal> Images will be segmented into single cells using nuclear and membrane/cytoplasmic masks, phenotypes assigned with thresholds fixed from internal reference cells, and marker density, co-localization, and neighborhood enrichment quantified per region. All inference will be at the patient level: matched core/front/adjacent comparisons and recurrence/MVI stratification will use patient random-effect models, with cells treated as nested within patients rather than independent replicates, and the primary endpoints fixed before the blinded readout. The protocol, panel definitions, and analysis scripts will be registered and deposited alongside the computational repository.
+[174] <Heading 2> Blinded pathology review and spatial quantification
+[175] <Normal> Two pathologists will independently score the slides without access to recurrence status, using prespecified rules for cell density, vessel involvement, and spatial compartments. Inter-rater agreement will be quantified (Cohen's kappa for categorical ratings and intraclass correlation for continuous counts), with discordant cases resolved by adjudication. Spatial quantification will report cell density and nearest-neighbor distances at the tumor core and invasive front rather than a single whole-section average.
+[176] <Heading 2> FABP5 knockdown TAM-T-cell co-culture
+[177] <Normal> Primary monocyte-derived TAM from at least three independent donors will undergo FABP5 knockdown and be co-cultured with autologous T cells, with three technical replicates per donor condition. The donor is the biological replicate and technical replicates will not be treated as independent samples; a mixed-effects model will estimate effects on T-cell activation, cytokine output, and tumor-cell killing across donors, with donor as a random effect. Non-targeting and untreated controls will be included in every batch.
+[178] <Heading 2> Orthogonal in vivo validation
+[179] <Normal> As a mechanistically distinct test, an LCN2-neutralizing antibody will be combined with anti-PD-1 in a syngeneic orthotopic HCC model, with prespecified arms (isotype, anti-PD-1 alone, anti-LCN2 alone, and the combination), randomized allocation, and tumor-burden and survival endpoints measured under blinded assessment. Sample size will be based on the expected effect on tumor burden, and the complete experiment will be replicated independently.
+[180] <Heading 2> Reproducibility and persistent identifiers
+[181] <Normal> All analysis code, derived tables, and figure-generation scripts are maintained in a public GitHub repository (https://github.com/zzz019921/hcc-ecology-reproducible) and will be archived with a corrected version-specific Zenodo DOI [insert DOI after the corrected v0.3.0 release], alongside a locked record of package versions and the analysis log. Derived data are deposited where redistribution licenses permit; controlled-access data such as CLCA are referenced by accession and access approval rather than redistributed.
+[182] <Heading 1> Conclusion
+[183] <Normal> HCC immune exclusion is organized into compartmentalized ecological states, not a single continuous axis. A lipid-rich CD8-low state tracks progression and is the primary axis that remains robust across external cohorts, while the LCN2/SPP1/CAF stromal state is associated with recurrence in CLCA (q=0.01) but pools near the null across cohorts and is therefore treated as a heterogeneous secondary state. These associations are modest and hypothesis-generating rather than causal or predictive. Keeping the states separate explains why a composite score fails and why single-gene proxies mislead. External CRISPR dependency positions GPX4 as a cell-autonomous target, whereas the other anchors mark multicellular programs requiring multiplex imaging and perturbation. The framework is therefore a method for separating tumor-cell vulnerabilities from microenvironment states, with protein-level and functional validation rather than further data mining as the next step.
+[184] <Heading 1> Figure legends
+[185] <Normal> Figure 1. Study design and compartmentalized ecological model. Bulk discovery, independent clinical validation, paired spatial transcriptomics, human single-cell localization, and cross-species validation are integrated. The model separates the APOC1/SCD-high lipid-rich CD8-low axis from the LCN2/SPP1/CAF-linked recurrent stromal barrier axis. FABP5_TAM, SLC7A11-associated myeloid, and GPX4 redox programs are retained as context modules rather than components of a single score.
+[186] <Normal> Figure 2. TME classes and clinical outcomes. (A) Heatmap of immune, stromal, and metabolic programs in TCGA-LIHC. (B) Distribution of immune-hot, stromal/immune-excluded, and lipid-metabolic/immune-low classes. (C) Kaplan-Meier curves for PFI. (D) Recurrence and MVI proportions in CLCA.
+[187] <Normal> Figure 3. Five ecological programs and the negative-control composite score. (A) Program scores by TME class. (B) Univariable and multivariable PFI associations in TCGA. (C) Recurrence and MVI associations in CLCA. (D) External AUC of the composite EcoScore, showing limited discrimination.
+[188] <Normal> Figure 4. Paired primary-recurrent spatial architecture. (A) Spatial niche maps. (B) Niche composition. (C) Bivariate Moran's I for LIPID-CD8, checkpoint-CD8, CAF-CD8, and SPP1-TAM-CD8. (D) Focus-gene spatial associations with CD8, checkpoint, CAF/ECM, SPP1-TAM, and TLS programs.
+[189] <Normal> Figure 5. Human HCC single-cell localization. (A) Focus-gene dot plot by cell type. (B) Program-score heatmap. (C) Sample-level pseudobulk summaries. The figure distinguishes single-gene expression from program-level enrichment.
+[190] <Normal> Figure 6. Functional enrichment of the candidate network. Top GO-BP, KEGG, and Reactome terms. Enrichment is interpreted as immune-context annotation rather than proof of a single causal pathway.
+[191] <Normal> Figure 7. Multi-region spatial characterization in GSE281759. (A) Region-by-program heatmap (column z-scores) across 17 sections from four patients. LIPID_EXCLUSION was recomputed as LIPID_CORE minus CD8_T using the same definition as bulk cohorts. (B) Global Moran's I by region for the five programs and CD8_T. (C) Per-spot program maps for B0013T2. (D) C004 paired primary and recurrent regions. (E) FABP5 single-gene expression versus the FABP5_TAM program. Moran's I was calculated at the spot level within each region with 999 permutations; recurrence contrasts used patient-level exact permutation and hierarchical models.
+[192] <Normal> Figure 8. Endpoint-stratified forest plot of bulk clinical associations. (A) TCGA PFI and (B) TCGA OS hazard ratios from five-program multivariable Cox models adjusted for age, sex, stage, and grade (n=342). (C) CLCA recurrence (n=184) and (D) CLCA MVI (n=238) odds ratios from per-program logistic models adjusted for age, sex, and tumor purity. Filled markers indicate P<0.05 and open markers non-significant. Only LIPID_EXCLUSION for TCGA PFI and LCN2_BARRIER for CLCA recurrence remain significant in the corresponding models; no program is significant for TCGA OS or CLCA MVI. The composite EcoScore is retained only as a negative control.
+[193] <Normal> Figure 11. Stage A computational strengthening. (a) GSE14520 independent time-to-event forest for LIPID_EXCLUSION and LCN2_BARRIER across RFS and OS, showing univariable (blue) and age/sex/TNM-adjusted (orange) hazard ratios. (b) Pooled Spearman correlations between programs and RCTD cell-type weights. (c) GSE149614 program-by-cell-type mean-score heatmap. (d) Patient-mean FABP5_TAM by response in GSE238264 (exact Mann-Whitney p=0.057).
+[194] <Heading 1> Tables
+[195] <Heading 2> Table 1. Cohorts and data layers
+[196] <Normal> 
+[197] <Heading 2> Table 2. Clinical associations of the five programs
+[198] <Normal> 
+[199] <Heading 2> Table 3. Human HCC single-cell localization
+[200] <Normal> 
+[201] <Heading 2> Table 4. GSE281759 multi-region spatial summary
+[202] <Heading 1> Supplementary Tables
+[203] <Heading 2> Table S1. Data provenance and software versions
+[204] <Heading 2> Table S2. TME class definitions and clinical patterns
+[205] <Heading 2> Table S3. Sensitivity analyses of the spatial unit of analysis
+[206] <Heading 2> Table S4. Patient-level recurrence contrast and direction (region-equal pseudobulk).
+[207] <Heading 2> Table S5. Model specification, sample sizes, and event counts for the bulk clinical analyses.
+[208] <Heading 2> Table S6. Stage A computational validation summary (real outputs).
+[209] <Heading 2> Table S7. Multi-cohort robustness synthesis: random- and fixed-effects pooling.
+[210] <Heading 2> Table S8. Incremental prediction over the clinical base model (36-month time point).
+[211] <Heading 2> Table S9. Observed effects, achievable power, and events required for 80% power.
+[212] <Heading 1> Data availability
+[213] <Normal> Publicly available bulk and spatial data were obtained from TCGA-LIHC (GDC), CLCA (GSA PRJCA002666, controlled access; HRA000169/HRA001185), ERP182302/E-MTAB-15756 (BioStudies/ENA), GSE125449 and GSE281759 (GEO), and the mouse MASLD-HCC atlas GSE232182 (BioProject PRJNA971180), with accessions, versions, reference builds, and access dates listed in the data provenance table. All analysis code, derived tables, and figure-generation scripts are maintained in the public GitHub repository (https://github.com/zzz019921/hcc-ecology-reproducible) and will be archived on Zenodo with a corrected version-specific DOI [insert after the v0.3.0 corrected release]. The controlled CLCA data cannot be redistributed and remain available through the GSA access process documented in the repository.
+[214] <Heading 1> Ethics statement
+[215] <Normal> This study used de-identified public datasets and did not involve new human participants or new animal experiments. Any future mIF or functional validation using human HCC tissue must be approved by the relevant institutional review board, and animal experiments must follow institutional animal care and use committee guidelines.
+[216] <Heading 1> Author contributions
+[217] <Normal> [Author 1] conceived the study, performed the analyses, and drafted the manuscript. [Author 2] contributed to transcriptomic and spatial analyses. [Author 3] contributed to clinical interpretation and pathology review. [Corresponding Author] supervised the study and revised the manuscript. All authors approved the final version.
+[218] <Heading 1> Funding
+[219] <Normal> [Funding information to be completed.]
+[220] <Heading 1> Competing interests
+[221] <Normal> The authors declare no competing interests.
+[222] <Heading 1> Acknowledgements
+[223] <Normal> [Acknowledgements to be completed.]
+[224] <Heading 1> References
+[225] <Normal> • Llovet JM, Kelley RK, Villanueva A, et al. Hepatocellular carcinoma. Nat Rev Dis Primers. 2021. doi:10.1038/s41572-020-00240-3.
+[226] <Normal> • Vogel A, Meyer T, Sapisochin G, et al. Hepatocellular carcinoma. Lancet. 2022. doi:10.1016/S0140-6736(22)01200-4.
+[227] <Normal> • Cancer Genome Atlas Research Network. Comprehensive and integrative genomic characterization of hepatocellular carcinoma. Cell. 2017. doi:10.1016/j.cell.2017.05.046.
+[228] <Normal> • Rebouissou S, Nault JC. Advances in molecular classification and precision oncology in hepatocellular carcinoma. J Hepatol. 2020. doi:10.1016/j.jhep.2019.08.017.
+[229] <Normal> • Craig AJ, von Felden J, Garcia-Lezana T, et al. Tumour evolution in hepatocellular carcinoma. Nat Rev Gastroenterol Hepatol. 2020. doi:10.1038/s41575-019-0229-4.
+[230] <Normal> • Greten TF, Villanueva A, Korangy F, et al. Biomarkers for immunotherapy of hepatocellular carcinoma. Nat Rev Clin Oncol. 2023. doi:10.1038/s41571-023-00816-4.
+[231] <Normal> • Zheng C, Zheng L, Yoo JK, et al. Landscape of infiltrating T cells in liver cancer revealed by single-cell sequencing. Cell. 2017. doi:10.1016/j.cell.2017.05.035.
+[232] <Normal> • Zhang Q, He Y, Luo N, et al. Landscape and dynamics of single immune cells in hepatocellular carcinoma. Cell. 2019. doi:10.1016/j.cell.2019.10.003.
+[233] <Normal> • Sun Y, Wu L, Zhong Y, et al. Single-cell landscape of the ecosystem in early-relapse hepatocellular carcinoma. Cell. 2021. doi:10.1016/j.cell.2020.11.041.
+[234] <Normal> • Sharma A, Seow JJW, Dutertre CA, et al. Onco-fetal reprogramming of endothelial cells drives immunosuppressive macrophages in hepatocellular carcinoma. Cell. 2020. doi:10.1016/j.cell.2020.08.040.
+[235] <Normal> • Liu Y, Xun Z, Ma K, et al. Identification of a tumour immune barrier in the HCC microenvironment that determines the efficacy of immunotherapy. J Hepatol. 2023. doi:10.1016/j.jhep.2023.01.011.
+[236] <Normal> • Jia G, et al. Spatial immune scoring system predicts hepatocellular carcinoma recurrence. Nature. 2025. doi:10.1038/s41586-025-08668-x.
+[237] <Normal> • Murai H, Kodama T, Maesaka K, et al. Multiomics identifies the link between intratumor steatosis and the exhausted tumor immune microenvironment in hepatocellular carcinoma. Hepatology. 2023. doi:10.1002/hep.32573.
+[238] <Normal> • Tong W, et al. Spatial transcriptomics reveals tumor-derived SPP1 induces fibroblast chemotaxis and activation in the hepatocellular carcinoma microenvironment. J Transl Med. 2024. doi:10.1186/s12967-024-05613-w.
+[239] <Normal> • Wang H, et al. POSTN+ cancer-associated fibroblasts determine the efficacy of immunotherapy in hepatocellular carcinoma. J Immunother Cancer. 2024. doi:10.1136/jitc-2023-008721.
+[240] <Normal> • Yao F, et al. A targetable LIFR-NF-kappaB-LCN2 axis controls liver tumorigenesis and vulnerability to ferroptosis. Nat Commun. 2021. doi:10.1038/s41467-021-27452-9.
+[241] <Normal> • Saliari H, et al. Spatial single-cell profiling and neighbourhood analysis reveal the determinants of immune architecture connected to checkpoint inhibitor therapy outcome in hepatocellular carcinoma. Gut. 2025. doi:10.1136/gutjnl-2024-332837.
+[242] <Normal> • Qiu X, et al. Spatial single-cell protein landscape reveals vimentin-high macrophages as immune-suppressive in the microenvironment of hepatocellular carcinoma. Nat Cancer. 2024. doi:10.1038/s43018-024-00824-y.
+[243] <Normal> • Li Z, et al. Presence of onco-fetal neighborhoods in hepatocellular carcinoma is associated with relapse and response to immunotherapy. Nat Cancer. 2024. doi:10.1038/s43018-023-00672-2.
+[244] <Normal> • Li M, et al. Spatial proteomics of immune microenvironment in nonalcoholic steatohepatitis-associated hepatocellular carcinoma. Hepatology. 2024. doi:10.1097/HEP.0000000000000591.
+[245] <Normal> • Guo DZ, et al. Single-cell tumor heterogeneity landscape of hepatocellular carcinoma: unraveling the pro-metastatic subtype and its interaction loop with fibroblasts. Mol Cancer. 2024. doi:10.1186/s12943-024-02062-3.
+[246] <Normal> • Langfelder P, Horvath S. WGCNA: an R package for weighted correlation network analysis. BMC Bioinformatics. 2008;9:559. doi:10.1186/1471-2105-9-559.
+[247] <Normal> • Szklarczyk D, et al. The STRING database in 2023: protein-protein association networks and functional enrichment analyses. Nucleic Acids Res. 2023. doi:10.1093/nar/gkac1000.
+[248] <Normal> • Chin CH, Chen SH, Wu HH, et al. CytoHubba: identifying hub objects and sub-networks from complex interactome. BMC Syst Biol. 2014;8 Suppl 4:S11. doi:10.1186/1752-0509-8-S4-S11.
+[249] <Normal> • Becht E, Giraldo NA, Lacroix L, et al. Estimating the population abundance of tissue-infiltrating immune and stromal cell populations using gene expression. Genome Biol. 2016;17:218. doi:10.1186/s13059-016-1070-5.
+[250] <Normal> • Love MI, Huber W, Anders S. Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. Genome Biol. 2014;15:550. doi:10.1186/s13059-014-0550-8.
+[251] <Normal> • Ritchie ME, Phipson B, Wu D, et al. limma powers differential expression analyses for RNA-sequencing and microarray studies. Nucleic Acids Res. 2015;43:e47. doi:10.1093/nar/gkv007.
+[252] <Normal> • Chen EY, Tan CM, Kou Y, et al. Enrichr: interactive and collaborative HTML5 gene list enrichment analysis tool. BMC Bioinformatics. 2013;14:128. doi:10.1186/1471-2105-14-128.
+[253] <Normal> • Liu J, Lichtenberg T, Hoadley KA, et al. An integrated TCGA pan-cancer clinical data resource to drive high-quality survival outcome analytics. Cell. 2018;173(2):400-416.e11. doi:10.1016/j.cell.2018.02.052.
+[254] <Normal> • Chen L, Zhang C, Xue R, et al. Deep whole-genome analysis of 494 hepatocellular carcinomas. Nature. 2024;627(8004):586-593. doi:10.1038/s41586-024-07054-3.
+[255] <Normal> • Ma L, Hernandez MO, Zhao Y, et al. Tumor cell biodiversity drives microenvironmental immune signaling in liver cancer. Cancer Cell. 2019;36(4):418-430.e4. doi:10.1016/j.ccell.2019.08.007.
+[256] <Normal> • Seshachalam VP, et al. Multi-region spatial transcriptome analysis reveals cellular networks and pathways associated with hepatocellular carcinoma recurrence after surgical resection. JHEP Rep. 2026;8(5):101790. PMID 41950768.
+[257] <Normal> • Li Y, Huan C, Sun H, et al. Spatial transcriptomics and snRNA-seq expose CAF niches orchestrating dual stromal-immune barriers in hepatocellular carcinoma. Adv Sci (Weinh). 2025. doi:10.1002/advs.202514661. PMID 41057994.
+[258] <Normal> • Liu S, Zhou Y, Li G, et al. PLAUR+ neutrophils drive anti-PD-1 therapy resistance in patients with hepatocellular carcinoma by shaping an immunosuppressive microenvironment. Adv Sci (Weinh). 2025. doi:10.1002/advs.202507167. PMID 40673864.
+[259] <Normal> • Zhu P, Mou L, Lu Y, et al. Integrative single-cell and spatial transcriptomics analysis reveals FLAD1 as a regulator of the immune microenvironment in hepatocellular carcinoma. Front Immunol. 2025. doi:10.3389/fimmu.2025.1680101. PMID 41235234.
+[260] <Normal> • Zhang Z, Sun X, Liu Y, et al. Spatial transcriptome-wide profiling of small cell lung cancer reveals intra-tumoral molecular and subtype heterogeneity. Adv Sci (Weinh). 2024. doi:10.1002/advs.202402716. PMID 38896789.
+[261] <Normal> • Serenari M, Cescon M, Bonatti C, et al. IMAT-HCC model: liver stiffness-enhanced integrated risk stratification for HCC recurrence after resection. JHEP Rep. 2026. doi:10.1016/j.jhepr.2026.101825. PMID 41935630.
+[262] <Normal> 
+[263] <Heading 1> Upgraded figure (post-review revision)
+[264] <Normal> Upgraded Figure. Endpoint-specific associations and reproducible spatial structure. (a) Forest plot of the five prespecified programs showing multivariable TCGA progression-free-interval hazard ratios (circles) and adjusted CLCA recurrence odds ratios (diamonds), per 1 SD with 95% confidence intervals. Colors mark Benjamini-Hochberg-adjusted q values computed across the five programs within each endpoint; only LCN2_BARRIER remained associated with recurrence after correction (q=0.01), whereas the LIPID_EXCLUSION-PFI association did not meet q<0.05 (q=0.09). (b) Distribution of Moran's I across 17 spatial regions from four patients for six programs; each point is one region and boxes show median and interquartile range. Rebuilt from summary values in Tables 2 and 4; no raw spot-level data were reanalyzed.
+[265] <Heading 1> Appendix. Figure previews
+[266] <Normal> 
+[267] <Normal> Figure 1. Compartmentalized ecological model.
+[268] <Normal> 
+[269] <Normal> 
+[270] <Normal> Figure 2A. Immune-metabolic class profile.
+[271] <Normal> 
+[272] <Normal> 
+[273] <Normal> Figure 2C. PFI by TME class.
+[274] <Normal> 
+[275] <Normal> 
+[276] <Normal> Figure 3. Five-program model and negative-control composite score.
+[277] <Normal> 
+[278] <Normal> 
+[279] <Normal> Figure 4A. Spatial niches in primary and recurrent HCC.
+[280] <Normal> 
+[281] <Normal> 
+[282] <Normal> Figure 4D. Focus-gene bivariate spatial associations.
+[283] <Normal> 
+[284] <Normal> 
+[285] <Normal> Figure 5A. Human HCC single-cell focus-gene localization.
+[286] <Normal> 
+[287] <Normal> 
+[288] <Normal> Figure 5B. Human HCC single-cell program scores.
+[289] <Normal> 
+[290] <Normal> 
+[291] <Normal> Figure 6A. GO-BP enrichment.
+[292] <Normal> 
+[293] <Normal> 
+[294] <Normal> Figure 6B. KEGG enrichment.
+[295] <Normal> 
+[296] <Normal> 
+[297] <Normal> Figure 6C. Reactome enrichment.
+[298] <Normal> 
+[299] <Normal> Figure 7. Multi-region spatial validation in GSE281759.
+[300] <Normal> Figure 7A. Region-by-program heatmap across 17 sections (column z-scores).
+[301] <Normal> 
+[302] <Normal> Figure 7B. Global Moran's I by region for the six programs.
+[303] <Normal> 
+[304] <Normal> Figure 7C. Per-spot program maps for the early-recurrent region B0013T2.
+[305] <Normal> 
+[306] <Normal> Figure 7D. C004 paired primary (top) and recurrent (bottom) regions.
+[307] <Normal> 
+[308] <Normal> Figure 7E. FABP5 single-gene expression versus the FABP5_TAM multi-gene program.
+[309] <Normal> 
+
+
+========== TABLES ==========
+
+--- TABLE 0 (7x4) ---
+Dataset | Role | Sample size | Main use
+TCGA-LIHC | Discovery and PFI association | 366 analysis-freeze tumors (current repository: 371) | DEG, WGCNA, TME classes, PFI
+CLCA | External clinical validation | 239 tumors | Recurrence and MVI
+ERP182302/E-MTAB-15756 | Spatial discovery | 1 paired patient | Primary-recurrent niche architecture
+GSE125449 | Human cell-of-origin | 3,821 HCC cells | Focus-gene and program localization
+Mouse MASLD-HCC | Cross-species support | 24,298 QC cells (40,838 raw) | Myeloid and hepatocyte localization
+GSE281759 | Prespecified spatial validation | 4 patients, 17 regions | Completed: 17 regions, 27,224 spots (see Table 6)
+
+--- TABLE 1 (6x6) ---
+Program | TCGA PFI HR (95% CI) | TCGA P | CLCA recurrence OR (95% CI) | CLCA P | Interpretation
+LIPID_EXCLUSION | 1.28 (1.04-1.56) | 0.018 | 0.91 (0.65-1.26) | 0.560 | PFI-associated lipid immune exclusion
+FABP5_TAM | 0.99 (0.80-1.21) | 0.892 | 0.94 (0.68-1.29) | 0.695 | Immune-hot context module
+LCN2_BARRIER | 0.96 (0.80-1.15) | 0.645 | 1.72 (1.23-2.47) | 0.002 | Recurrence-associated stromal barrier
+SLC7A11_MYELOID | 1.02 (0.87-1.20) | 0.828 | 1.24 (0.91-1.70) | 0.175 | Sparse myeloid redox context
+GPX4_REDOX | 1.05 (0.89-1.24) | 0.576 | 0.86 (0.64-1.17) | 0.339 | Broad redox-defense background
+
+--- TABLE 2 (7x4) ---
+Gene/program | Highest observed compartment | Key quantitative observation | Manuscript interpretation
+APOC1 | Malignant / HPC-like | Malignant mean 4.17 (98.6% positive); HPC-like 3.34 (92.9%) | Lipid-axis anchor in malignant/progenitor compartment
+SCD | Malignant / HPC-like | Malignant mean 0.64 (46.3%); HPC-like 0.53 (23.7%) | Malignant lipid program
+FABP5_TAM | TAM program | TAM program score 1.54; FABP5 gene also detected in CAF/TEC | Program-level TAM enrichment, not lineage-specific gene
+LCN2_BARRIER | CAF program | CAF program score 0.67; LCN2 transcript sparse | Stromal/paracrine niche hypothesis
+SLC7A11_MYELOID | TAM program | TAM program score 1.67; SLC7A11 transcript sparse | Associated myeloid redox state
+GPX4_REDOX | Broad multi-lineage | GPX4 positive in malignant, TAM, HPC-like, and TEC | Broad redox/ferroptosis defense
+
+--- TABLE 3 (103x9) ---
+Region | Patient | Rec | Program | Spots | Mean | Moran's I | Moran P | Hotspot fraction
+A009N | A009 | NR | LIPID_EXCLUSION | 1714 | 0.179 | 0.130 | 0.001 | 0.321
+A009N | A009 | NR | FABP5_TAM | 1714 | 0.404 | 0.145 | 0.001 | 0.279
+A009N | A009 | NR | LCN2_BARRIER | 1714 | 0.404 | 0.054 | 0.001 | 0.235
+A009N | A009 | NR | SLC7A11_MYELOID | 1714 | 0.484 | 0.055 | 0.002 | 0.105
+A009N | A009 | NR | GPX4_REDOX | 1714 | 0.407 | 0.077 | 0.001 | 0.242
+A009N | A009 | NR | CD8_T | 1714 | 0.445 | 0.043 | 0.003 | 0.051
+A009T1 | A009 | NR | LIPID_EXCLUSION | 1762 | -0.539 | 0.211 | 0.001 | 0.366
+A009T1 | A009 | NR | FABP5_TAM | 1762 | 0.458 | 0.221 | 0.001 | 0.268
+A009T1 | A009 | NR | LCN2_BARRIER | 1762 | 0.406 | 0.117 | 0.001 | 0.229
+A009T1 | A009 | NR | SLC7A11_MYELOID | 1762 | 0.494 | 0.056 | 0.001 | 0.188
+A009T1 | A009 | NR | GPX4_REDOX | 1762 | 0.501 | 0.108 | 0.001 | 0.291
+A009T1 | A009 | NR | CD8_T | 1762 | 0.526 | 0.108 | 0.001 | 0.203
+A009T2 | A009 | NR | LIPID_EXCLUSION | 1565 | -0.095 | 0.060 | 0.001 | 0.308
+A009T2 | A009 | NR | FABP5_TAM | 1565 | 0.403 | 0.211 | 0.001 | 0.279
+A009T2 | A009 | NR | LCN2_BARRIER | 1565 | 0.398 | 0.127 | 0.001 | 0.252
+A009T2 | A009 | NR | SLC7A11_MYELOID | 1565 | 0.482 | 0.053 | 0.001 | 0.088
+A009T2 | A009 | NR | GPX4_REDOX | 1565 | 0.494 | 0.180 | 0.001 | 0.340
+A009T2 | A009 | NR | CD8_T | 1565 | 0.466 | 0.052 | 0.002 | 0.156
+A009T3 | A009 | NR | LIPID_EXCLUSION | 1329 | 0.262 | 0.096 | 0.001 | 0.298
+A009T3 | A009 | NR | FABP5_TAM | 1329 | 0.374 | 0.238 | 0.001 | 0.226
+A009T3 | A009 | NR | LCN2_BARRIER | 1329 | 0.398 | 0.127 | 0.001 | 0.261
+A009T3 | A009 | NR | SLC7A11_MYELOID | 1329 | 0.491 | 0.133 | 0.001 | 0.160
+A009T3 | A009 | NR | GPX4_REDOX | 1329 | 0.516 | 0.168 | 0.001 | 0.327
+A009T3 | A009 | NR | CD8_T | 1329 | 0.458 | 0.108 | 0.001 | 0.135
+A009T4 | A009 | NR | LIPID_EXCLUSION | 2356 | -0.524 | 0.226 | 0.001 | 0.378
+A009T4 | A009 | NR | FABP5_TAM | 2356 | 0.502 | 0.320 | 0.001 | 0.332
+A009T4 | A009 | NR | LCN2_BARRIER | 2356 | 0.428 | 0.181 | 0.001 | 0.267
+A009T4 | A009 | NR | SLC7A11_MYELOID | 2356 | 0.505 | 0.062 | 0.001 | 0.296
+A009T4 | A009 | NR | GPX4_REDOX | 2356 | 0.527 | 0.086 | 0.001 | 0.297
+A009T4 | A009 | NR | CD8_T | 2356 | 0.536 | 0.192 | 0.001 | 0.226
+A009T5 | A009 | NR | LIPID_EXCLUSION | 1936 | -0.600 | 0.085 | 0.001 | 0.316
+A009T5 | A009 | NR | FABP5_TAM | 1936 | 0.483 | 0.197 | 0.001 | 0.278
+A009T5 | A009 | NR | LCN2_BARRIER | 1936 | 0.389 | 0.104 | 0.001 | 0.240
+A009T5 | A009 | NR | SLC7A11_MYELOID | 1936 | 0.499 | 0.046 | 0.001 | 0.224
+A009T5 | A009 | NR | GPX4_REDOX | 1936 | 0.516 | 0.084 | 0.001 | 0.310
+A009T5 | A009 | NR | CD8_T | 1936 | 0.546 | 0.119 | 0.001 | 0.242
+B0013T1 | B013 | R | LIPID_EXCLUSION | 1187 | 0.326 | 0.470 | 0.001 | 0.391
+B0013T1 | B013 | R | FABP5_TAM | 1187 | 0.532 | 0.407 | 0.001 | 0.281
+B0013T1 | B013 | R | LCN2_BARRIER | 1187 | 0.562 | 0.392 | 0.001 | 0.302
+B0013T1 | B013 | R | SLC7A11_MYELOID | 1187 | 0.512 | 0.323 | 0.001 | 0.339
+B0013T1 | B013 | R | GPX4_REDOX | 1187 | 0.535 | 0.557 | 0.001 | 0.399
+B0013T1 | B013 | R | CD8_T | 1187 | 0.472 | 0.134 | 0.001 | 0.160
+B0013T2 | B013 | R | LIPID_EXCLUSION | 1265 | 0.364 | 0.254 | 0.001 | 0.354
+B0013T2 | B013 | R | FABP5_TAM | 1265 | 0.675 | 0.495 | 0.001 | 0.388
+B0013T2 | B013 | R | LCN2_BARRIER | 1265 | 0.636 | 0.438 | 0.001 | 0.372
+B0013T2 | B013 | R | SLC7A11_MYELOID | 1265 | 0.584 | 0.255 | 0.001 | 0.448
+B0013T2 | B013 | R | GPX4_REDOX | 1265 | 0.613 | 0.344 | 0.001 | 0.411
+B0013T2 | B013 | R | CD8_T | 1265 | 0.528 | 0.240 | 0.001 | 0.341
+B0013T3 | B013 | R | LIPID_EXCLUSION | 1485 | 0.871 | 0.489 | 0.001 | 0.471
+B0013T3 | B013 | R | FABP5_TAM | 1485 | 0.498 | 0.212 | 0.001 | 0.294
+B0013T3 | B013 | R | LCN2_BARRIER | 1485 | 0.597 | 0.248 | 0.001 | 0.343
+B0013T3 | B013 | R | SLC7A11_MYELOID | 1485 | 0.493 | 0.176 | 0.001 | 0.179
+B0013T3 | B013 | R | GPX4_REDOX | 1485 | 0.554 | 0.324 | 0.001 | 0.379
+B0013T3 | B013 | R | CD8_T | 1485 | 0.487 | 0.099 | 0.001 | 0.277
+B0013T4 | B013 | R | LIPID_EXCLUSION | 1898 | -0.263 | 0.485 | 0.001 | 0.429
+B0013T4 | B013 | R | FABP5_TAM | 1898 | 0.544 | 0.334 | 0.001 | 0.362
+B0013T4 | B013 | R | LCN2_BARRIER | 1898 | 0.616 | 0.231 | 0.001 | 0.332
+B0013T4 | B013 | R | SLC7A11_MYELOID | 1898 | 0.493 | 0.130 | 0.001 | 0.177
+B0013T4 | B013 | R | GPX4_REDOX | 1898 | 0.458 | 0.245 | 0.001 | 0.310
+B0013T4 | B013 | R | CD8_T | 1898 | 0.529 | 0.129 | 0.001 | 0.209
+B013T5 | B013 | R | LIPID_EXCLUSION | 1490 | 0.402 | 0.344 | 0.001 | 0.417
+B013T5 | B013 | R | FABP5_TAM | 1490 | 0.671 | 0.323 | 0.001 | 0.334
+B013T5 | B013 | R | LCN2_BARRIER | 1490 | 0.655 | 0.334 | 0.001 | 0.327
+B013T5 | B013 | R | SLC7A11_MYELOID | 1490 | 0.591 | 0.210 | 0.001 | 0.248
+B013T5 | B013 | R | GPX4_REDOX | 1490 | 0.663 | 0.426 | 0.001 | 0.466
+B013T5 | B013 | R | CD8_T | 1490 | 0.550 | 0.187 | 0.001 | 0.192
+C004T1P | C004 | R | LIPID_EXCLUSION | 1489 | 1.329 | 0.443 | 0.001 | 0.456
+C004T1P | C004 | R | FABP5_TAM | 1489 | 0.381 | 0.201 | 0.001 | 0.302
+C004T1P | C004 | R | LCN2_BARRIER | 1489 | 0.496 | 0.291 | 0.001 | 0.289
+C004T1P | C004 | R | SLC7A11_MYELOID | 1489 | 0.477 | 0.063 | 0.001 | 0.065
+C004T1P | C004 | R | GPX4_REDOX | 1489 | 0.378 | 0.151 | 0.001 | 0.295
+C004T1P | C004 | R | CD8_T | 1489 | 0.454 | 0.077 | 0.001 | 0.089
+C004T1R | C004 | R | LIPID_EXCLUSION | 937 | 0.535 | 0.286 | 0.001 | 0.361
+C004T1R | C004 | R | FABP5_TAM | 937 | 0.335 | 0.148 | 0.001 | 0.207
+C004T1R | C004 | R | LCN2_BARRIER | 937 | 0.421 | 0.211 | 0.001 | 0.236
+C004T1R | C004 | R | SLC7A11_MYELOID | 937 | 0.476 | 0.026 | 0.080 | 0.036
+C004T1R | C004 | R | GPX4_REDOX | 937 | 0.371 | 0.068 | 0.002 | 0.256
+C004T1R | C004 | R | CD8_T | 937 | 0.466 | 0.132 | 0.001 | 0.150
+C008T1 | C008 | R | LIPID_EXCLUSION | 2276 | -1.108 | 0.251 | 0.001 | 0.363
+C008T1 | C008 | R | FABP5_TAM | 2276 | 0.657 | 0.325 | 0.001 | 0.361
+C008T1 | C008 | R | LCN2_BARRIER | 2276 | 0.715 | 0.327 | 0.001 | 0.377
+C008T1 | C008 | R | SLC7A11_MYELOID | 2276 | 0.489 | 0.165 | 0.001 | 0.133
+C008T1 | C008 | R | GPX4_REDOX | 2276 | 0.474 | 0.089 | 0.001 | 0.285
+C008T1 | C008 | R | CD8_T | 2276 | 0.536 | 0.215 | 0.001 | 0.210
+C008T2 | C008 | R | LIPID_EXCLUSION | 1310 | -0.038 | 0.176 | 0.001 | 0.338
+C008T2 | C008 | R | FABP5_TAM | 1310 | 0.531 | 0.257 | 0.001 | 0.317
+C008T2 | C008 | R | LCN2_BARRIER | 1310 | 0.491 | 0.366 | 0.001 | 0.276
+C008T2 | C008 | R | SLC7A11_MYELOID | 1310 | 0.482 | 0.043 | 0.003 | 0.079
+C008T2 | C008 | R | GPX4_REDOX | 1310 | 0.485 | 0.199 | 0.001 | 0.318
+C008T2 | C008 | R | CD8_T | 1310 | 0.477 | 0.052 | 0.002 | 0.198
+C008T3 | C008 | R | LIPID_EXCLUSION | 1494 | 0.301 | 0.124 | 0.001 | 0.303
+C008T3 | C008 | R | FABP5_TAM | 1494 | 0.413 | 0.123 | 0.001 | 0.288
+C008T3 | C008 | R | LCN2_BARRIER | 1494 | 0.411 | 0.068 | 0.001 | 0.272
+C008T3 | C008 | R | SLC7A11_MYELOID | 1494 | 0.476 | 0.024 | 0.054 | 0.044
+C008T3 | C008 | R | GPX4_REDOX | 1494 | 0.479 | 0.155 | 0.001 | 0.288
+C008T3 | C008 | R | CD8_T | 1494 | 0.454 | 0.017 | 0.128 | 0.068
+C008T4 | C008 | R | LIPID_EXCLUSION | 1731 | 0.138 | 0.128 | 0.001 | 0.345
+C008T4 | C008 | R | FABP5_TAM | 1731 | 0.532 | 0.222 | 0.001 | 0.263
+C008T4 | C008 | R | LCN2_BARRIER | 1731 | 0.445 | 0.096 | 0.001 | 0.241
+C008T4 | C008 | R | SLC7A11_MYELOID | 1731 | 0.488 | 0.063 | 0.001 | 0.167
+C008T4 | C008 | R | GPX4_REDOX | 1731 | 0.521 | 0.121 | 0.001 | 0.299
+C008T4 | C008 | R | CD8_T | 1731 | 0.493 | 0.136 | 0.001 | 0.242
+
+--- TABLE 4 (7x6) ---
+Resource | Accession | Version / platform | Reference build | Access date | Citation
+TCGA-LIHC | GDC harmonized; Pan-Cancer PFI | 366 analysis-freeze tumors; current GDC/Xena repository holds 371 primary tumors; PFI endpoint | GRCh38/hg38 | 2026-12-13 | TCGA Network 2017; Liu et al, Cell 2018
+CLCA | PRJCA002666 (GSA, controlled access) | 239 RNA-seq of 494 tumors; 120x WGS | GRCh37/hg19 | 2026-12-13 | Chen et al, Nature 2024
+E-MTAB-15756 / ERP182302 | BioStudies / ENA | Visium CytAssist FFPE; Space Ranger 2.1.1; 4 sections | GRCh38 | 2026-12-13 | Ikehara et al, in preparation
+GSE125449 | GEO | scRNA; 19 HCC/ICC tumors | as provided | 2026-12-13 | Ma et al, Cancer Cell 2019
+GSE281759 | GEO (GPL24676) | 17 Visium, 4 patients; NovaSeq 6000 | as provided | 2026-12-13 | Seshachalam et al, JHEP Rep 2026
+Mouse MASLD-HCC | GSE232182 (BioProject PRJNA971180) | 4 samples; 40,838 raw / 24,298 QC cells; 10 cell types | author-processed 10x matrix; re-analyzed in scanpy | 2026-12-13 | Sun et al, Nat Metab 2024
+
+--- TABLE 5 (4x4) ---
+TME class | n | Dominant features | Clinical pattern
+Immune-hot | 64 | CD8/NK/B/DC, cytotoxic, TLS, checkpoint, M1/M2, exhaustion | Best PFI
+Stromal/immune-excluded | 123 | Neutrophils, endothelium, fibroblasts, CAF/ECM, angiogenic program; lower CD8 | Intermediate PFI
+Lipid-metabolic/immune-low | 179 | High lipid program with broad immune suppression | Worst PFI
+
+--- TABLE 6 (6x3) ---
+Sensitivity analysis | Key metric | Result
+Within-region normalization | Spot Spearman r; Moran sign agreement | Component programs: median r=0.980 (min 0.814), 100% Moran-sign agreement. Corrected LIPID_EXCLUSION composite: median r=0.975 (min 0.918), 100% sign agreement, median |delta Moran|=0.025, maximum 0.198
+Patient-level aggregation | Patient permutation P; LCN2 mixed-model P | Corrected LIPID_EXCLUSION: permutation P=0.75, patient-LMM P=0.418; LCN2_BARRIER: permutation P=0.50, patient-LMM P=0.121; all program permutation P>=0.50 and directions retained
+Exclude A009N | Ranking Spearman; maximum change | Spearman >=0.988; region-mean change <=0.009
+Leave-one-patient-out | Maximum range across folds | region means <=0.119; Moran's I <=0.085
+Weighting and neighbors | Moran sign agreement; maximum index change | 99-100% sign agreement; index change <=0.076
+
+--- TABLE 7 (7x4) ---
+Program | Recurrent minus non-recurrent | Permutation P | Recurrent patients higher than A009
+LIPID_EXCLUSION | +0.617 | 0.750 | 2/3 recurrent patients higher
+FABP5_TAM | +0.054 | 1.000 | 2/3 recurrent patients higher
+LCN2_BARRIER | +0.125 | 0.500 | 3/3 recurrent patients higher
+SLC7A11_MYELOID | +0.006 | 1.000 | 1/3 recurrent patients higher
+GPX4_REDOX | -0.017 | 0.750 | 1/3 recurrent patients higher
+CD8_T | -0.009 | 0.750 | 1/3 recurrent patients higher
+
+--- TABLE 8 (5x7) ---
+Model | Cohort | N | Events / outcome | Censored | Adjustment covariates | Missing-data handling
+PFI, multivariable Cox | TCGA-LIHC | 342 | 162 PFI events | 180 | age, sex, stage, grade, five programs | 24 of 366 excluded for missing age/stage/grade; no imputation
+OS, multivariable Cox | TCGA-LIHC | 342 | 115 deaths | 227 | age, sex, stage, grade, five programs | same 24 complete-case exclusions; no program significant after mutual adjustment
+Recurrence, logistic | CLCA | 184 | 81 recurrences | 103 non-events | age, sex, tumor purity | 55 of 239 missing RFS status and excluded; no imputation
+MVI, logistic | CLCA | 238 | 130 MVI positive | 108 negative | age, sex, tumor purity | 1 of 239 missing MVI and excluded; no imputation
+
+--- TABLE 9 (13x6) ---
+Analysis | Dataset | Comparison | Estimate | 95% CI / p | Direction
+Independent TTE | GSE14520 | RFS, LIPID_EXCLUSION | HR 1.36 | 1.12-1.65; p=0.0020 | adverse
+Independent TTE | GSE14520 | RFS, LCN2_BARRIER | HR 1.26 | 1.06-1.50; p=0.0096 | adverse
+Independent TTE | GSE14520 | OS, LIPID_EXCLUSION | HR 1.40 | p=0.0062; PH violated | adverse
+Independent TTE | GSE14520 | OS, LCN2_BARRIER | HR 1.34 | p=0.0072 | adverse
+Adjusted TTE | GSE14520 | All four models (n=173) | HR 1.07-1.25 | p=0.072-0.66 | NS
+Spatial deconvolution | GSE281759 RCTD | LCN2_BARRIER vs CAF | rho=0.66 | 4/4 patients; LOPO stable | positive
+Spatial deconvolution | GSE281759 RCTD | LCN2_BARRIER vs TAM | rho=0.57 | 4/4 patients | positive
+Spatial deconvolution | GSE281759 RCTD | LIPID_EXCLUSION vs T cell | rho=-0.17 | 4/4 patients | negative
+scRNA replication | GSE149614 | FABP5/SLC7A11 highest in Myeloid | 10/10 patients | 26/26 genes | concordant
+scRNA replication | GSE149614 | Lipid highest in Hepatocyte | 9/10 patients | HCC08 exception | concordant
+Treatment response | GSE238264 | FABP5_TAM, R (n=4) vs NR (n=3) | 0.88 vs 0.58 | exact p=0.057 | complete separation
+Treatment response | GSE238264 | LCN2_BARRIER | 0.57 vs 0.14 | p=0.40 | NS
+
+--- TABLE 10 (9x8) ---
+Stratum | k | RE HR (95% CI) | RE P | I2 % | Q P | FE HR | FE P
+OS | LIPID_EXCLUSION | univariable | 3 | 1.234 (1.009-1.509) | 0.041 | 12.3 | 0.320 | 1.246 | 0.019
+OS | LCN2_BARRIER | univariable | 3 | 1.008 (0.705-1.440) | 0.966 | 72.6 | 0.026 | 1.117 | 0.194
+RFS | LIPID_EXCLUSION | univariable | 2 | 1.272 (1.056-1.532) | 0.011 | 17.5 | 0.271 | 1.281 | 0.003
+RFS | LCN2_BARRIER | univariable | 2 | 1.099 (0.808-1.494) | 0.549 | 71.4 | 0.061 | 1.154 | 0.059
+OS | LIPID_EXCLUSION | adjusted_age_sex_stage | 2 | 1.113 (0.871-1.421) | 0.392 | 0.0 | 0.646 | 1.113 | 0.392
+OS | LCN2_BARRIER | adjusted_age_sex_stage | 2 | 1.136 (0.871-1.482) | 0.347 | 20.4 | 0.262 | 1.150 | 0.230
+RFS | LIPID_EXCLUSION | adjusted_age_sex_stage | 2 | 1.140 (0.943-1.379) | 0.176 | 0.0 | 0.790 | 1.140 | 0.176
+RFS | LCN2_BARRIER | adjusted_age_sex_stage | 2 | 1.100 (0.873-1.387) | 0.417 | 41.8 | 0.190 | 1.117 | 0.204
+
+--- TABLE 11 (9x11) ---
+Cohort | Endpoint | Component | n | Events | Delta C | Delta AUC | NRI | NRI P | IDI | IDI P
+GSE14520 | RFS | LIPID_EXCLUSION | 173 | 88 | 0.000 | 0.005 | 0.081 | 0.339 | 0.006 | 0.283
+GSE14520 | OS | LIPID_EXCLUSION | 173 | 55 | -0.001 | 0.015 | 0.103 | 0.499 | 0.004 | 0.491
+GSE14520 | RFS | LCN2_BARRIER | 173 | 88 | 0.019 | 0.022 | 0.179 | 0.180 | 0.017 | 0.156
+GSE14520 | OS | LCN2_BARRIER | 173 | 55 | 0.017 | 0.028 | 0.084 | 0.140 | 0.018 | 0.108
+GSE76427 | RFS | LIPID_EXCLUSION | 107 | 47 | -0.009 | -0.002 | -0.116 | 0.846 | -0.001 | 1.074
+GSE76427 | OS | LIPID_EXCLUSION | 114 | 23 | 0.007 | -0.016 | 0.010 | 0.910 | 0.003 | 0.635
+GSE76427 | RFS | LCN2_BARRIER | 107 | 47 | 0.000 | -0.005 | 0.047 | 0.491 | 0.000 | 0.447
+GSE76427 | OS | LCN2_BARRIER | 114 | 23 | 0.011 | 0.015 | 0.087 | 0.523 | 0.002 | 0.419
+
+--- TABLE 12 (9x8) ---
+Endpoint | Component | Model | HR | Current events | Power now | Events needed | Extra to 80%
+OS | LIPID_EXCLUSION | univariable | 1.234 | 110 | 0.60 | 177.5 | 68
+OS | LCN2_BARRIER | univariable | 1.008 | 110 | 0.03 | 123620.5 | 123511
+RFS | LIPID_EXCLUSION | univariable | 1.272 | 135 | 0.80 | 135.6 | 1
+RFS | LCN2_BARRIER | univariable | 1.099 | 135 | 0.19 | 880.8 | 746
+OS | LIPID_EXCLUSION | adjusted_age_sex_stage | 1.113 | 78 | 0.16 | 684.8 | 607
+OS | LCN2_BARRIER | adjusted_age_sex_stage | 1.136 | 78 | 0.20 | 482.7 | 405
+RFS | LIPID_EXCLUSION | adjusted_age_sex_stage | 1.140 | 135 | 0.33 | 457.2 | 323
+RFS | LCN2_BARRIER | adjusted_age_sex_stage | 1.100 | 135 | 0.20 | 864.0 | 730

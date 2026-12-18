@@ -1,8 +1,10 @@
-# Compartmentalized lipid-rich immune exclusion and LCN2/SPP1/CAF-linked stromal barriers in HCC
+# A primary lipid-mediated immune-exclusion axis and a heterogeneous LCN2/SPP1/CAF stromal state in hepatocellular carcinoma
 
-Reproducible analysis package for the manuscript. The study treats **FABP5, LCN2 and SLC7A11 as anchors of
-multi-gene programs and ecological states, not as TAM/CAF-specific single-gene markers**. Gene-level expression
-and program-level enrichment are reported separately.
+Reproducible analysis package for the manuscript. Every anchor gene is used as a member of a
+**multi-gene program or ecological state, never as a cell-type-specific single-gene marker**.
+Gene-level expression and program-level enrichment are reported separately. The lipid-exclusion
+program is the primary, best-replicated axis; the LCN2/SPP1/CAF stromal state is a secondary,
+cohort-heterogeneous axis. The two are never presented as equally strong.
 
 ## Data resources
 
@@ -10,45 +12,83 @@ and program-level enrichment are reported separately.
 |---|---|---|
 | TCGA-LIHC expression (STAR-Counts) | GDC via UCSC Xena (371 primary / 50 normal / 3 recurrent) | open |
 | TCGA PanCanAtlas endpoints (PFI/OS/DSS/DFI) | TCGA-CDR, Liu et al. Cell 2018 | open |
-| CLCA | GSA BioProject PRJCA002666 (HRA000169 / HRA001185) | controlled access (DAC HDAC000104) |
+| CLCA | GSA BioProject PRJCA002666 (HRA000169 / HRA001185) | controlled (DAC HDAC000104) |
 | Paired primary/recurrent Visium | E-MTAB-15756 / ERP182302 | open |
 | Human HCC/ICC scRNA | GSE125449 | open |
 | Multi-region spatial validation | GSE281759, 4 patients / 17 regions / 27,224 spots | open |
-| Mouse MASLD-HCC atlas | GSE232182 (4 samples; 24,298 QC cells after re-analysis) | open |
+| Independent TTE cohorts | GSE14520 (HBV), GSE76427 (mixed), GSE10141 (HCV) | open |
+| Independent scRNA | GSE149614, 10 patients / 71,915 cells | open |
+| Neoadjuvant cabozantinib + nivolumab | GSE238264 (4 responders / 3 non-responders) | open |
+| Mouse MASLD-HCC atlas | GSE232182 (24,298 QC cells after re-analysis) | open |
 
-Exact accessions, reference builds, software versions, file sizes and access dates (all public downloads
-accessed 2026-12-13) are recorded in `results/data_provenance.csv`; per-region access log is in
-`data/download_log.csv`. The controlled-access workflow is documented in
-`docs/CLCA_controlled_access_guide.md`.
+Accessions, reference builds, software versions and access dates are in `results/data_provenance.csv`
+and the per-region logs. The controlled-access workflow is in `docs/CLCA_controlled_access_guide.md`.
 
-## Repository layout
+## Program definitions (frozen across bulk and spatial analyses)
 
-- `scripts/00_download_data.py` — download public GEO/ENA files (resumable)
-- `scripts/download_mouse.py` — GSE232182 mouse MASLD-HCC 10x matrices (chunked, resumable)
-- `scripts/mouse_cluster.py` — QC, HVG, neighbours, Leiden, marker-based annotation (scanpy)
-- `scripts/add_scd1.py` — add mouse Scd1/Scd2 ortholog program scores
-- `scripts/pfi_download.py` — fetch TCGA-CDR endpoint table from GDC API
-- `scripts/pfi_stats.py` / `scripts/pfi_intersection.py` — LIHC PFI event/censoring and RNA-seq intersection counts
-- `scripts/download_tcga.py` — TCGA-LIHC STAR-Counts matrix from UCSC Xena (chunked)
-- `scripts/download_gse125449.py` / `scripts/download_gse_matrix.py` — GSE125449 scRNA matrices
-- `scripts/download_ebi.py` — E-MTAB-15756 Visium files from EBI BioStudies
-- `scripts/01_wgcna.R` — signed WGCNA, soft-threshold selection, TOM, module-trait correlations
-- `scripts/02_cox_models.R` — Cox models, z-scaling, Efron ties, Schoenfeld PH diagnostics
-- `scripts/03_logistic_models.R` — complete-case and Firth logistic models
-- `scripts/04_collinearity.py` — program correlation matrix and VIF (incl. shared-gene sensitivity analysis)
-- `scripts/vif_analysis.py` — pooled (27,224 spots) and per-region VIF, Pearson/Spearman correlations
-- `scripts/05_spatial_analysis.py` — Visium per-spot program scores, Moran's I, neighbourhood enrichment
-- `results/` — derived tables (GSE232182 mouse, GSE281759 spatial, PFI/VIF outputs, provenance)
-- `figures/` — figure-generation scripts and outputs
+- **LIPID_CORE / LIPID_EXCLUSION:** APOC1, SCD, CD36, PLIN2, DGAT2, CYP2E1, AKR1B10
+- **CD8_CYTOTOXIC:** CD8A, CD8B, PRF1, GZMA, GZMB, CCL5
+- **FABP5_TAM:** FABP5, SPP1, TREM2, APOE, C1QA, C1QB, C1QC, FOLR2, CD163, MRC1
+- **LCN2_BARRIER:** LCN2, SPP1, POSTN, FAP, COL1A1, COL3A1, TGFB1, LOX, MMP2
+- **SLC7A11_MYELOID:** SLC7A11, MPO, ELANE, S100A8, S100A9, S100A12, FCGR3B, CSF3R, CXCR2
+- **GPX4_REDOX:** GPX4, GCLC, GCLM, GSS, NQO1, TXNRD1, HMOX1
 
-## Key verified outputs (script-generated, not estimated)
+Bulk score: per-sample ranks (average ties) raised to 0.25, averaged within the gene set and z-scaled;
+`LIPID_EXCLUSION = z(LIPID_CORE_score − CD8_score)`. The spatial Python build uses the same rank-based
+set aggregation without the 0.25 power; this cross-platform difference and its negligible impact are
+documented in `docs/CODE_AUDIT.md`.
 
-- **TCGA-CDR LIHC PFI**: 377 patients, 185 events / 192 censored (98 alive, 87 dead among events).
-  Among the 371 patients with current STAR-Counts RNA-seq: 180 events / 191 censored; 6 CDR patients lack RNA-seq.
-- **VIF** (pooled, 6 programs): all < 2.5, max FABP5_TAM = 2.306; per-region max = 1.578 — no material collinearity.
-- **Mouse GSE232182**: 40,838 raw cells, 24,298 after QC, 10 cell types. Fabp5 is highest in endothelial (73.89%),
-  not macrophage-specific (macrophage 43.07%); Slc7a11 is predominantly neutrophil (77.18%, macrophage only 9.38%).
-  These re-analysis results directly support the program/ecological-state framing rather than cell-type-specific single genes.
+## Pipeline map
+
+### Foundation (`scripts/`) — TCGA, CLCA, paired Visium, mouse
+
+- `00_download_data.py`, `download_*.py`, `parallel_download.py` — resumable GEO/ENA/GDC/Xena downloads
+- `01_wgcna.R` — signed WGCNA, soft-threshold selection, TOM, module–trait correlations
+- `02_cox_models.R`, `tcga_os_cox.R` — Cox models, Efron ties, Schoenfeld PH diagnostics
+- `03_logistic_models.R` — complete-case and Firth logistic models (CLCA recurrence / MVI)
+- `04_collinearity.py`, `vif_analysis.py` — program correlation matrix and VIF
+- `05_spatial_analysis.py`, `spatial_analysis.py` — Visium program scores, Moran's I, neighbourhood enrichment
+- `mouse_cluster.py`, `add_scd1.py` — mouse QC, clustering, annotation and ortholog program scores
+- `make_figures.py`, `forest_endpoint_four.py` — main and endpoint-specific figure rendering
+
+### Spatial robustness (`scripts/sensitivity/`) — five pre-specified checks on GSE281759
+
+- `00_sensitivity_download.py`, `sens_common.py`, `run_all_sensitivity.py`
+- `sens1` within-region normalisation · `sens2` patient pseudobulk/mixed model · `sens3` exclude non-tumor
+- `sens4` leave-one-patient-out · `sens5` region-size weighting and kNN settings
+
+### Causal inference (`causal/scripts/01–13`) — all negative or uncertain, reported honestly
+
+- `01/02` cis-eQTL and FinnGen extraction · `03_mr_forward.R` two-sample and multivariable MR
+- `04_coloc.R` coloc.abf · `05_mediation.R` counterfactual mediation · `09–13` OpenTargets and DepMap CRISPR
+
+### Stage A external validation (`causal/scripts/16–35`)
+
+- GSE14520 download/preprocess (`16–19`) and Cox (`20`, forest `21`)
+- RCTD deconvolution of GSE281759 (`23/24`, integrated `32`)
+- GSE149614 scRNA (`25/26/28–30`) and GSE238264 ICI response (`27/31`)
+- Stage A four-panel figure (`35`)
+
+### Multi-cohort synthesis and power (`causal/scripts/37–69`)
+
+- GSE76427 and GSE10141 platform parsing, preprocess and Cox (`37–58`)
+- `59_meta_hcc.R` random/fixed-effects pooling · `60_incremental.R` C-index, AUC, NRI/IDI
+- `61` IDI/NRI test · `63_power_calc.R` Schoenfeld power · `65_figure12_meta.R` synthesis figure
+- `66/67` backfill and verify · `68/69` narrative audit and synchronisation
+
+### Audit helpers (`causal/scripts/70–72`)
+
+- `70_full_inventory.py`, `71_image_map.py`, `72_r_parse_check.R`
+
+## Headline results (script-generated, not estimated)
+
+- **TCGA PFS:** LIPID univariable HR 1.304 (1.082–1.570), p = 0.0052; multivariable HR 1.277 (1.043–1.565), p = 0.0180.
+- **CLCA recurrence:** LCN2_BARRIER OR 1.723 (1.232–2.465), BH q = 0.01; LIPID not significant.
+- **Multi-cohort univariable pooling:** LIPID OS RE HR 1.234 (1.009–1.509), RFS RE HR 1.272 (1.056–1.532);
+  LCN2 pooled effects near null with high between-cohort heterogeneity. After adjustment for age, sex and stage
+  no pooled effect remains significant, and incremental C-index/AUC/NRI/IDI gains are negligible.
+- **DepMap (25 liver lines):** GPX4 mean dependency −0.636, 15/25 lines dependent; LCN2 and SLC7A11 show no dependency.
+- MR, colocalisation and mediation do not support a causal claim, so the manuscript restricts itself to association.
 
 ## Reproducibility
 
@@ -57,17 +97,13 @@ pip install -r requirements.txt
 python scripts/00_download_data.py
 ```
 
-R analyses require R >= 4.2 with the packages listed in each script header. Random seeds are fixed; the access
-date of every download is written to the provenance log. Controlled-access CLCA data cannot be redistributed
-and must be obtained through the GSA process.
+R analyses require R ≥ 4.2 with the packages named in each script header. Seeds are fixed and outputs are
+deterministic. Large raw/intermediate files are excluded via `.gitignore` and rebuilt locally; controlled CLCA
+data must be obtained through GSA. A full static audit is provided in `docs/CODE_AUDIT.md`.
 
 ## Citation
 
-See `CITATION.cff`. The version 0.2.0 release is archived on Zenodo with a permanent DOI:
+See `CITATION.cff`. The archived releases carry permanent Zenodo DOIs:
 
-> Zhang, Z. (2026). Compartmentalized lipid-rich immune exclusion and LCN2/SPP1/CAF-linked stromal barriers
-> in HCC: reproducible analysis package (v0.2.0). Zenodo. https://doi.org/10.5281/zenodo.25144957
-
-- Version DOI (this release): https://doi.org/10.5281/zenodo.25144957
-- Concept DOI (all versions, always resolves to latest): https://doi.org/10.5281/zenodo.25144956
-- Record page: https://zenodo.org/records/25144957
+- Version DOI: https://doi.org/10.5281/zenodo.25144957
+- Concept DOI (latest version): https://doi.org/10.5281/zenodo.25144956
